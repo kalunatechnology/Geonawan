@@ -1,0 +1,468 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+// ============================================================================
+// AUTHENTICATION & AUTHORIZATION
+// ============================================================================
+
+enum UserRole {
+  ADMIN
+  EDITOR
+  AUTHOR
+  VIEWER
+}
+
+model Department {
+  id          String   @id @default(cuid())
+  code        String   @unique @db.VarChar(40)
+  name        String   @db.VarChar(150)
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  users    User[]
+  articles Article[]
+
+  @@map("departments")
+}
+
+model User {
+  id           String   @id @default(cuid())
+  email        String   @unique @db.VarChar(191)
+  name         String   @db.VarChar(191)
+  jobTitle     String?  @map("job_title") @db.VarChar(120)
+  departmentId String?  @map("department_id")
+  passwordHash String   @map("password_hash") @db.VarChar(255)
+  role         UserRole @default(AUTHOR)
+  isActive     Boolean  @default(true) @map("is_active")
+  createdAt    DateTime @default(now()) @map("created_at")
+  updatedAt    DateTime @updatedAt @map("updated_at")
+
+  department       Department?       @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  articles         Article[]         @relation("ArticleAuthor")
+  reviewedArticles Article[]         @relation("ArticleReviewer")
+  articleRevisions ArticleRevision[]
+  mediaAssets      MediaAsset[]
+  mediaRevisions   MediaRevision[]
+  mediaAudits      MediaAuditLog[]
+  siteConfigs      SiteConfig[]
+
+  @@index([departmentId])
+  @@map("users")
+}
+
+// ============================================================================
+// CONTENT MANAGEMENT SUBSYSTEM
+// ============================================================================
+
+enum ArticleStatus {
+  DRAFT
+  IN_REVIEW
+  SCHEDULED
+  PUBLISHED
+  ARCHIVED
+}
+
+enum ArticleKind {
+  ARTICLE
+  BLOG
+}
+
+model Category {
+  id          String   @id @default(cuid())
+  name        String   @db.VarChar(150)
+  slug        String   @unique @db.VarChar(191)
+  description String?  @db.Text
+  parentId    String?  @map("parent_id")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  parent   Category?         @relation("CategoryHierarchy", fields: [parentId], references: [id], onDelete: SetNull)
+  children Category[]        @relation("CategoryHierarchy")
+  articles ArticleCategory[]
+
+  @@index([parentId])
+  @@map("categories")
+}
+
+model Tag {
+  id          String   @id @default(cuid())
+  name        String   @db.VarChar(120)
+  slug        String   @unique @db.VarChar(191)
+  description String?  @db.Text
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  articles ArticleTag[]
+
+  @@map("tags")
+}
+
+model Article {
+  id                 String        @id @default(cuid())
+  title              String        @db.VarChar(255)
+  slug               String        @unique @db.VarChar(191)
+  excerpt            String?       @db.Text
+  contentJson        Json          @map("content_json")
+  contentText        String?       @map("content_text") @db.LongText
+  footnotesJson      Json?         @map("footnotes_json")
+  kind               ArticleKind   @default(ARTICLE)
+  isPopular          Boolean       @default(false) @map("is_popular")
+  readingTime        Int           @default(5) @map("reading_time")
+  status             ArticleStatus @default(DRAFT)
+  publishedAt        DateTime?     @map("published_at")
+  scheduledAt        DateTime?     @map("scheduled_at")
+  authorId           String        @map("author_id")
+  reviewerId         String?       @map("reviewer_id")
+  departmentId       String?       @map("department_id")
+  featuredMediaId    String?       @map("featured_media_id") @db.VarChar(36)
+  ogMediaId          String?       @map("og_media_id") @db.VarChar(36)
+  metaTitle          String?       @map("meta_title") @db.VarChar(255)
+  metaDescription    String?       @map("meta_description") @db.Text
+  canonicalUrl       String?       @map("canonical_url") @db.VarChar(500)
+  ogTitle            String?       @map("og_title") @db.VarChar(255)
+  ogDescription      String?       @map("og_description") @db.Text
+  structuredDataJson Json?         @map("structured_data_json")
+  viewCount          Int           @default(0) @map("view_count")
+  createdAt          DateTime      @default(now()) @map("created_at")
+  updatedAt          DateTime      @updatedAt @map("updated_at")
+
+  author        User              @relation("ArticleAuthor", fields: [authorId], references: [id], onDelete: Restrict)
+  reviewer      User?             @relation("ArticleReviewer", fields: [reviewerId], references: [id], onDelete: SetNull)
+  department    Department?       @relation(fields: [departmentId], references: [id], onDelete: SetNull)
+  featuredMedia MediaAsset?       @relation("ArticleFeaturedMedia", fields: [featuredMediaId], references: [id], onDelete: SetNull)
+  ogMedia       MediaAsset?       @relation("ArticleOgMedia", fields: [ogMediaId], references: [id], onDelete: SetNull)
+  categories    ArticleCategory[]
+  tags          ArticleTag[]
+  revisions     ArticleRevision[]
+
+  @@index([status, publishedAt])
+  @@index([kind, status, publishedAt])
+  @@index([isPopular, status])
+  @@index([authorId])
+  @@index([departmentId])
+  @@index([featuredMediaId])
+  @@index([ogMediaId])
+  @@map("articles")
+}
+
+model ArticleRevision {
+  id          String        @id @default(cuid())
+  articleId   String        @map("article_id")
+  version     Int
+  title       String        @db.VarChar(255)
+  excerpt     String?       @db.Text
+  contentJson Json          @map("content_json")
+  status      ArticleStatus
+  changeNote  String?       @map("change_note") @db.VarChar(255)
+  changedById String        @map("changed_by")
+  createdAt   DateTime      @default(now()) @map("created_at")
+
+  article   Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  changedBy User    @relation(fields: [changedById], references: [id], onDelete: Restrict)
+
+  @@index([articleId, version])
+  @@map("article_revisions")
+}
+
+model SiteConfig {
+  id          String   @id @default(cuid())
+  key         String   @unique @db.VarChar(120)
+  valueJson   Json     @map("value_json")
+  updatedById String?  @map("updated_by")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  updatedBy User? @relation(fields: [updatedById], references: [id], onDelete: SetNull)
+
+  @@map("site_configs")
+}
+
+model Work {
+  id           String        @id @default(cuid())
+  title        String        @db.VarChar(255)
+  slug         String        @unique @db.VarChar(191)
+  year         String        @default("2020") @db.VarChar(20)
+  category     String        @default("BUKU") @db.VarChar(80)
+  summary      String?       @db.Text
+  ratingLabel  String?       @default("4.8 di Google Books") @map("rating_label") @db.VarChar(120)
+  externalUrl  String?       @map("external_url") @db.VarChar(500)
+  isPrimary    Boolean       @default(false) @map("is_primary")
+  sortOrder    Int           @default(0) @map("sort_order")
+  status       ArticleStatus @default(PUBLISHED)
+  coverMediaId String?       @map("cover_media_id") @db.VarChar(36)
+  createdAt    DateTime      @default(now()) @map("created_at")
+  updatedAt    DateTime      @updatedAt @map("updated_at")
+
+  coverMedia MediaAsset? @relation("WorkCoverMedia", fields: [coverMediaId], references: [id], onDelete: SetNull)
+
+  @@index([status, sortOrder])
+  @@index([coverMediaId])
+  @@map("works")
+}
+
+model LifeTimeline {
+  id          String   @id @default(cuid())
+  year        String   @db.VarChar(32)
+  label       String   @db.VarChar(160)
+  description String?  @db.Text
+  sortOrder   Int      @default(0) @map("sort_order")
+  mediaId     String?  @map("media_id") @db.VarChar(36)
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  media MediaAsset? @relation("TimelineMedia", fields: [mediaId], references: [id], onDelete: SetNull)
+
+  @@index([sortOrder])
+  @@index([mediaId])
+  @@map("life_timelines")
+}
+
+model PrincipleItem {
+  id          String   @id @default(cuid())
+  title       String   @db.VarChar(180)
+  summary     String   @db.Text
+  showOnAbout Boolean  @default(false) @map("show_on_about")
+  sortOrder   Int      @default(0) @map("sort_order")
+  createdAt   DateTime @default(now()) @map("created_at")
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  @@index([sortOrder])
+  @@map("principle_items")
+}
+
+model ArticleCategory {
+  articleId  String @map("article_id")
+  categoryId String @map("category_id")
+
+  article  Article  @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  category Category @relation(fields: [categoryId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, categoryId])
+  @@index([categoryId])
+  @@map("article_categories")
+}
+
+model ArticleTag {
+  articleId String @map("article_id")
+  tagId     String @map("tag_id")
+
+  article Article @relation(fields: [articleId], references: [id], onDelete: Cascade)
+  tag     Tag     @relation(fields: [tagId], references: [id], onDelete: Cascade)
+
+  @@id([articleId, tagId])
+  @@index([tagId])
+  @@map("article_tags")
+}
+
+// ============================================================================
+// CENTRALIZED MEDIA MANAGEMENT SUBSYSTEM
+// ============================================================================
+
+enum MediaVisibility {
+  PUBLIC
+  PRIVATE
+}
+
+enum MediaStatus {
+  UPLOADING
+  PROCESSING
+  READY
+  FAILED
+  ARCHIVED
+  PENDING_DELETE
+  QUARANTINED
+}
+
+enum VariantName {
+  THUMBNAIL
+  SMALL
+  MEDIUM
+  LARGE
+  XLARGE
+}
+
+enum VariantStatus {
+  PENDING
+  READY
+  FAILED
+}
+
+enum ContentTypeRef {
+  ARTICLE
+  PAGE
+  CATEGORY
+  USER
+  WORK
+  TIMELINE
+}
+
+enum MediaUsageType {
+  FEATURED_IMAGE
+  INLINE_IMAGE
+  GALLERY
+  THUMBNAIL
+  COVER
+  OG_IMAGE
+}
+
+enum ProcessingJobType {
+  OPTIMIZE_IMAGE
+  REPROCESS_VARIANTS
+  RECONCILE
+}
+
+enum ProcessingJobStatus {
+  QUEUED
+  PROCESSING
+  COMPLETED
+  FAILED
+}
+
+model MediaAsset {
+  id             String          @id @db.VarChar(36)
+  originalName   String          @map("original_name") @db.VarChar(255)
+  storageKey     String          @unique @map("storage_key") @db.VarChar(500)
+  mimeType       String          @map("mime_type") @db.VarChar(120)
+  fileSize       Int             @map("file_size")
+  checksumSha256 String          @map("checksum_sha256") @db.Char(64)
+  width          Int?
+  height         Int?
+  visibility     MediaVisibility @default(PUBLIC)
+  status         MediaStatus     @default(UPLOADING)
+  version        Int             @default(1)
+  deleteAfterAt  DateTime?       @map("delete_after_at")
+  deletedAt      DateTime?       @map("deleted_at")
+  createdById    String          @map("created_by")
+  createdAt      DateTime        @default(now()) @map("created_at")
+  updatedAt      DateTime        @updatedAt @map("updated_at")
+
+  createdBy       User                   @relation(fields: [createdById], references: [id], onDelete: Restrict)
+  variants        MediaVariant[]
+  metadata        MediaMetadata?
+  usages          MediaUsage[]
+  processingJobs  MediaProcessingJob[]
+  revisions       MediaRevision[]
+  auditLogs       MediaAuditLog[]
+  featuredIn      Article[]              @relation("ArticleFeaturedMedia")
+  ogIn            Article[]              @relation("ArticleOgMedia")
+  workCovers      Work[]                 @relation("WorkCoverMedia")
+  timelineItems   LifeTimeline[]         @relation("TimelineMedia")
+
+  @@index([checksumSha256])
+  @@index([status, createdAt])
+  @@index([mimeType])
+  @@index([createdById])
+  @@index([deleteAfterAt])
+  @@map("media_assets")
+}
+
+model MediaVariant {
+  id          String        @id @default(cuid())
+  mediaId     String        @map("media_id") @db.VarChar(36)
+  variantName VariantName   @map("variant_name")
+  format      String        @default("webp") @db.VarChar(16)
+  storageKey  String        @map("storage_key") @db.VarChar(500)
+  width       Int
+  height      Int
+  fileSize    Int           @map("file_size")
+  status      VariantStatus @default(PENDING)
+  createdAt   DateTime      @default(now()) @map("created_at")
+  updatedAt   DateTime      @updatedAt @map("updated_at")
+
+  media MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@unique([mediaId, variantName, format])
+  @@index([mediaId])
+  @@map("media_variants")
+}
+
+model MediaMetadata {
+  id          String   @id @default(cuid())
+  mediaId     String   @unique @map("media_id") @db.VarChar(36)
+  altText     String?  @map("alt_text") @db.VarChar(500)
+  title       String?  @db.VarChar(255)
+  caption     String?  @db.Text
+  description String?  @db.Text
+  copyright   String?  @db.VarChar(255)
+  credit      String?  @db.VarChar(255)
+  updatedAt   DateTime @updatedAt @map("updated_at")
+
+  media MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@map("media_metadata")
+}
+
+model MediaUsage {
+  id          String         @id @default(cuid())
+  mediaId     String         @map("media_id") @db.VarChar(36)
+  contentId   String         @map("content_id") @db.VarChar(64)
+  contentType ContentTypeRef @map("content_type")
+  usageType   MediaUsageType @map("usage_type")
+  createdAt   DateTime       @default(now()) @map("created_at")
+
+  media MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@unique([mediaId, contentId, contentType, usageType])
+  @@index([contentId, contentType])
+  @@index([mediaId])
+  @@map("media_usages")
+}
+
+model MediaProcessingJob {
+  id           String              @id @default(cuid())
+  mediaId      String              @map("media_id") @db.VarChar(36)
+  jobType      ProcessingJobType   @map("job_type")
+  queueJobId   String?             @map("queue_job_id") @db.VarChar(128)
+  status       ProcessingJobStatus @default(QUEUED)
+  attempts     Int                 @default(0)
+  maxAttempts  Int                 @default(3) @map("max_attempts")
+  errorMessage String?             @map("error_message") @db.Text
+  startedAt    DateTime?           @map("started_at")
+  completedAt  DateTime?           @map("completed_at")
+  createdAt    DateTime            @default(now()) @map("created_at")
+
+  media MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+
+  @@index([mediaId, status])
+  @@index([status, createdAt])
+  @@map("media_processing_jobs")
+}
+
+model MediaRevision {
+  id                 String   @id @default(cuid())
+  mediaId            String   @map("media_id") @db.VarChar(36)
+  version            Int
+  previousStorageKey String   @map("previous_storage_key") @db.VarChar(500)
+  newStorageKey      String   @map("new_storage_key") @db.VarChar(500)
+  checksumSha256     String   @map("checksum_sha256") @db.Char(64)
+  changedById        String   @map("changed_by")
+  changedAt          DateTime @default(now()) @map("changed_at")
+
+  media     MediaAsset @relation(fields: [mediaId], references: [id], onDelete: Cascade)
+  changedBy User       @relation(fields: [changedById], references: [id], onDelete: Restrict)
+
+  @@index([mediaId, version])
+  @@map("media_revisions")
+}
+
+model MediaAuditLog {
+  id          String   @id @default(cuid())
+  mediaId     String?  @map("media_id") @db.VarChar(36)
+  action      String   @db.VarChar(100)
+  actorId     String?  @map("actor_id")
+  detailsJson Json?    @map("details_json")
+  createdAt   DateTime @default(now()) @map("created_at")
+
+  media MediaAsset? @relation(fields: [mediaId], references: [id], onDelete: SetNull)
+  actor User?       @relation(fields: [actorId], references: [id], onDelete: SetNull)
+
+  @@index([mediaId, createdAt])
+  @@index([action, createdAt])
+  @@map("media_audit_logs")
+}
