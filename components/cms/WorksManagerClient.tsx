@@ -330,8 +330,9 @@ export default function WorksManagerClient() {
               <div className="col-span-5 aspect-[633/656] overflow-hidden bg-[#D9D9D9]">
                 <img
                   src={
-                    coverMedia?.urls?.medium ||
-                    coverMedia?.urls?.thumbnail ||
+                    coverMedia?.urls?.variants?.medium ||
+                    coverMedia?.urls?.variants?.thumbnail ||
+                    coverMedia?.urls?.original ||
                     "/images/design/article-page-image1_7_1855-ada58b.webp"
                   }
                   alt="Preview Cover"
@@ -344,8 +345,9 @@ export default function WorksManagerClient() {
               <div className="col-span-5 aspect-[633/656] overflow-hidden bg-[#D9D9D9]">
                 <img
                   src={
-                    coverMedia?.urls?.medium ||
-                    coverMedia?.urls?.thumbnail ||
+                    coverMedia?.urls?.variants?.medium ||
+                    coverMedia?.urls?.variants?.thumbnail ||
+                    coverMedia?.urls?.original ||
                     "/images/design/article-page-image1_7_1855-ada58b.webp"
                   }
                   alt="Preview Cover"

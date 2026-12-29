@@ -237,8 +237,9 @@ export default function TimelineManagerClient() {
               <div className="aspect-[700/400] w-full overflow-hidden bg-[#D9D9D9]">
                 <img
                   src={
-                    media?.urls?.medium ||
-                    media?.urls?.thumbnail ||
+                    media?.urls?.variants?.medium ||
+                    media?.urls?.variants?.thumbnail ||
+                    media?.urls?.original ||
                     "/images/design/article-page-image1_7_1855-ada58b.webp"
                   }
                   alt="Preview Timeline"
