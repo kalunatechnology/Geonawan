@@ -1,32 +1,1779 @@
 {
-  "exportedAt": "2026-12-30T03:46:11.697Z",
-  "departments": [],
+  "exportedAt": "2026-12-30T04:38:38.240Z",
+  "departments": [
+    {
+      "id": "cmy9na6rm0000d7qwt3r771pc",
+      "code": "RED",
+      "name": "Redaksi & Editorial",
+      "description": "Divisi penulisan, penyuntingan naskah, kurasi esai, dan publikasi artikel utama.",
+      "createdAt": "2026-12-30T04:38:31.617Z",
+      "updatedAt": "2026-12-30T04:38:31.617Z"
+    },
+    {
+      "id": "cmy9na6sb0001d7qwylxg0k91",
+      "code": "MED",
+      "name": "Konsultansi Media & Komunikasi",
+      "description": "Divisi strategi komunikasi publik, literasi media, dan forum diskusi lintas sektor.",
+      "createdAt": "2026-12-30T04:38:31.643Z",
+      "updatedAt": "2026-12-30T04:38:31.643Z"
+    },
+    {
+      "id": "cmy9na6sk0002d7qwo6pa9u55",
+      "code": "PUB",
+      "name": "Penerbitan & Arsip Karya",
+      "description": "Divisi pengelolaan buku, monograf, arsip sejarah, dan pustaka digital.",
+      "createdAt": "2026-12-30T04:38:31.652Z",
+      "updatedAt": "2026-12-30T04:38:31.652Z"
+    }
+  ],
   "users": [
     {
       "id": "cmy8fvgc80000d7242angt5gp",
       "email": "admin@goenawanermadi.com",
       "name": "Goenawan Permadi",
-      "jobTitle": null,
-      "departmentId": null,
+      "jobTitle": "Pemimpin Redaksi & Penulis Utama",
+      "departmentId": "cmy9na6rm0000d7qwt3r771pc",
       "passwordHash": "$2b$12$HYDVYNeXPg5Hv.YMdjJPF.4cw5daRlosAYvsKqRpvBiT168b/Jso.",
       "role": "ADMIN",
       "isActive": true,
       "createdAt": "2026-12-29T08:23:20.696Z",
-      "updatedAt": "2026-12-29T08:23:20.696Z"
+      "updatedAt": "2026-12-30T04:38:32.375Z"
+    },
+    {
+      "id": "cmy9na7v20006d7qwvkbanf1i",
+      "email": "editor@goenawanermadi.com",
+      "name": "Nadia Kartika",
+      "jobTitle": "Editor Pelaksana",
+      "departmentId": "cmy9na6rm0000d7qwt3r771pc",
+      "passwordHash": "$2b$12$YchwhD9I0U9lHIvghLmVlOQcSCAyXpZAE7dxvEBGJUORl.eeVnXxy",
+      "role": "EDITOR",
+      "isActive": true,
+      "createdAt": "2026-12-30T04:38:33.038Z",
+      "updatedAt": "2026-12-30T04:38:33.038Z"
     }
   ],
-  "categories": [],
-  "tags": [],
-  "mediaAssets": [],
-  "mediaVariants": [],
-  "mediaMetadata": [],
-  "articles": [],
-  "articleCategories": [],
-  "articleTags": [],
+  "categories": [
+    {
+      "id": "cmy9na814001jd7qwgeoyxwng",
+      "name": "Refleksi",
+      "slug": "refleksi",
+      "description": "Esai kontemplatif tentang kebaikan, kejernihan batin, dan cara memaknai perjalanan hidup sehari-hari.",
+      "parentId": null,
+      "createdAt": "2026-12-30T04:38:33.256Z",
+      "updatedAt": "2026-12-30T04:38:33.256Z"
+    },
+    {
+      "id": "cmy9na819001kd7qwlqrmj7vw",
+      "name": "Jurnalisme & Media",
+      "slug": "jurnalisme-media",
+      "description": "Catatan kritis mengenai etika pers, ruang redaksi, verifikasi fakta, dan masa depan media lokal.",
+      "parentId": null,
+      "createdAt": "2026-12-30T04:38:33.262Z",
+      "updatedAt": "2026-12-30T04:38:33.262Z"
+    },
+    {
+      "id": "cmy9na81e001ld7qw8r20ge6s",
+      "name": "Kepemimpinan",
+      "slug": "kepemimpinan",
+      "description": "Gagasan tentang keteladanan, manajemen organisasi, serta komunikasi publik yang beretika.",
+      "parentId": null,
+      "createdAt": "2026-12-30T04:38:33.267Z",
+      "updatedAt": "2026-12-30T04:38:33.267Z"
+    }
+  ],
+  "tags": [
+    {
+      "id": "cmy9na81j001md7qwsqw0qnq7",
+      "name": "Kebaikan",
+      "slug": "kebaikan",
+      "description": "Nilai kemanusiaan dan kebermanfaatan.",
+      "createdAt": "2026-12-30T04:38:33.272Z",
+      "updatedAt": "2026-12-30T04:38:33.272Z"
+    },
+    {
+      "id": "cmy9na81p001nd7qwtjpwk6iv",
+      "name": "Jurnalisme",
+      "slug": "jurnalisme",
+      "description": "Dunia pers dan penulisan berita.",
+      "createdAt": "2026-12-30T04:38:33.277Z",
+      "updatedAt": "2026-12-30T04:38:33.277Z"
+    },
+    {
+      "id": "cmy9na81s001od7qwlepphhm3",
+      "name": "Kepemimpinan",
+      "slug": "kepemimpinan",
+      "description": "Keteladanan dan tata kelola.",
+      "createdAt": "2026-12-30T04:38:33.281Z",
+      "updatedAt": "2026-12-30T04:38:33.281Z"
+    },
+    {
+      "id": "cmy9na81x001pd7qwm2mzqyna",
+      "name": "Semarang",
+      "slug": "semarang",
+      "description": "Kisah dan dinamika Jawa Tengah.",
+      "createdAt": "2026-12-30T04:38:33.286Z",
+      "updatedAt": "2026-12-30T04:38:33.286Z"
+    },
+    {
+      "id": "cmy9na821001qd7qwcgblbwjd",
+      "name": "Literasi",
+      "slug": "literasi",
+      "description": "Budaya membaca dan menulis.",
+      "createdAt": "2026-12-30T04:38:33.289Z",
+      "updatedAt": "2026-12-30T04:38:33.289Z"
+    },
+    {
+      "id": "cmy9na825001rd7qwd7ffw7pd",
+      "name": "Ruang Publik",
+      "slug": "ruang-publik",
+      "description": "Diskursus warga dan demokrasi.",
+      "createdAt": "2026-12-30T04:38:33.293Z",
+      "updatedAt": "2026-12-30T04:38:33.293Z"
+    }
+  ],
+  "mediaAssets": [
+    {
+      "id": "seed_editorial_1",
+      "originalName": "meja-kerja-jurnalis-pagi.webp",
+      "storageKey": "public/images/editorial/editorial-1.webp",
+      "mimeType": "image/webp",
+      "fileSize": 168400,
+      "checksumSha256": "3686f667939249c811b3facd7a598b030ecee0c4efe5aac196230d65a33163e1",
+      "width": 1600,
+      "height": 900,
+      "visibility": "PUBLIC",
+      "status": "READY",
+      "version": 1,
+      "deleteAfterAt": null,
+      "deletedAt": null,
+      "createdById": "cmy8fvgc80000d7242angt5gp",
+      "createdAt": "2026-12-30T04:38:33.047Z",
+      "updatedAt": "2026-12-30T04:38:33.047Z"
+    },
+    {
+      "id": "seed_editorial_2",
+      "originalName": "forum-seminar-kepemimpinan.webp",
+      "storageKey": "public/images/editorial/editorial-2.webp",
+      "mimeType": "image/webp",
+      "fileSize": 184200,
+      "checksumSha256": "26980056014a3350fc495b5cca30b0d4a617fea2425ee0b07deacd684aada9ab",
+      "width": 1600,
+      "height": 900,
+      "visibility": "PUBLIC",
+      "status": "READY",
+      "version": 1,
+      "deleteAfterAt": null,
+      "deletedAt": null,
+      "createdById": "cmy8fvgc80000d7242angt5gp",
+      "createdAt": "2026-12-30T04:38:33.107Z",
+      "updatedAt": "2026-12-30T04:38:33.107Z"
+    },
+    {
+      "id": "seed_editorial_3",
+      "originalName": "tumpukan-buku-monograf.webp",
+      "storageKey": "public/images/editorial/editorial-3.webp",
+      "mimeType": "image/webp",
+      "fileSize": 156800,
+      "checksumSha256": "5b1a3c0f5fb2247707d0223787d9745595d0ca23235a614098f1b95040478b16",
+      "width": 1600,
+      "height": 1200,
+      "visibility": "PUBLIC",
+      "status": "READY",
+      "version": 1,
+      "deleteAfterAt": null,
+      "deletedAt": null,
+      "createdById": "cmy8fvgc80000d7242angt5gp",
+      "createdAt": "2026-12-30T04:38:33.143Z",
+      "updatedAt": "2026-12-30T04:38:33.143Z"
+    },
+    {
+      "id": "seed_editorial_4",
+      "originalName": "kota-lama-semarang-pagi.webp",
+      "storageKey": "public/images/editorial/editorial-4.webp",
+      "mimeType": "image/webp",
+      "fileSize": 192600,
+      "checksumSha256": "6aaa19558f3f985ca27f0c35867d7c05ec9f83d50cc86b0c5a1ba0f996f3e2af",
+      "width": 1600,
+      "height": 900,
+      "visibility": "PUBLIC",
+      "status": "READY",
+      "version": 1,
+      "deleteAfterAt": null,
+      "deletedAt": null,
+      "createdById": "cmy8fvgc80000d7242angt5gp",
+      "createdAt": "2026-12-30T04:38:33.175Z",
+      "updatedAt": "2026-12-30T04:38:33.175Z"
+    },
+    {
+      "id": "seed_editorial_5",
+      "originalName": "ilustrasi-lentera-ombak-malam.webp",
+      "storageKey": "public/images/editorial/editorial-5.webp",
+      "mimeType": "image/webp",
+      "fileSize": 142900,
+      "checksumSha256": "85afba6d5094a3c050978f0a808ff806580b3eba67dd8c63ebabcc7331894f6e",
+      "width": 1600,
+      "height": 900,
+      "visibility": "PUBLIC",
+      "status": "READY",
+      "version": 1,
+      "deleteAfterAt": null,
+      "deletedAt": null,
+      "createdById": "cmy8fvgc80000d7242angt5gp",
+      "createdAt": "2026-12-30T04:38:33.198Z",
+      "updatedAt": "2026-12-30T04:38:33.198Z"
+    },
+    {
+      "id": "seed_editorial_6",
+      "originalName": "perpustakaan-ruang-baca-jati.webp",
+      "storageKey": "public/images/editorial/editorial-6.webp",
+      "mimeType": "image/webp",
+      "fileSize": 189400,
+      "checksumSha256": "47f008cf808cb12f0b3f9e44b358b73e1dbdfdc813d66a4e299036b2ff8c05df",
+      "width": 1600,
+      "height": 900,
+      "visibility": "PUBLIC",
+      "status": "READY",
+      "version": 1,
+      "deleteAfterAt": null,
+      "deletedAt": null,
+      "createdById": "cmy8fvgc80000d7242angt5gp",
+      "createdAt": "2026-12-30T04:38:33.228Z",
+      "updatedAt": "2026-12-30T04:38:33.228Z"
+    }
+  ],
+  "mediaVariants": [
+    {
+      "id": "cmy9na7w8000ad7qwcu67t6im",
+      "mediaId": "seed_editorial_1",
+      "variantName": "THUMBNAIL",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-1.webp",
+      "width": 150,
+      "height": 100,
+      "fileSize": 8200,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.080Z",
+      "updatedAt": "2026-12-30T04:38:33.080Z"
+    },
+    {
+      "id": "cmy9na7wl000cd7qw6we1b8yj",
+      "mediaId": "seed_editorial_1",
+      "variantName": "MEDIUM",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-1.webp",
+      "width": 640,
+      "height": 360,
+      "fileSize": 48600,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.093Z",
+      "updatedAt": "2026-12-30T04:38:33.093Z"
+    },
+    {
+      "id": "cmy9na7ws000ed7qwreqtcjcj",
+      "mediaId": "seed_editorial_1",
+      "variantName": "LARGE",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-1.webp",
+      "width": 1600,
+      "height": 900,
+      "fileSize": 168400,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.100Z",
+      "updatedAt": "2026-12-30T04:38:33.100Z"
+    },
+    {
+      "id": "cmy9na7xh000id7qw9bnitsnc",
+      "mediaId": "seed_editorial_2",
+      "variantName": "THUMBNAIL",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-2.webp",
+      "width": 150,
+      "height": 100,
+      "fileSize": 8200,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.125Z",
+      "updatedAt": "2026-12-30T04:38:33.125Z"
+    },
+    {
+      "id": "cmy9na7xl000kd7qwws4sgpp0",
+      "mediaId": "seed_editorial_2",
+      "variantName": "MEDIUM",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-2.webp",
+      "width": 640,
+      "height": 360,
+      "fileSize": 48600,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.130Z",
+      "updatedAt": "2026-12-30T04:38:33.130Z"
+    },
+    {
+      "id": "cmy9na7xq000md7qwi3rr9vck",
+      "mediaId": "seed_editorial_2",
+      "variantName": "LARGE",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-2.webp",
+      "width": 1600,
+      "height": 900,
+      "fileSize": 184200,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.135Z",
+      "updatedAt": "2026-12-30T04:38:33.135Z"
+    },
+    {
+      "id": "cmy9na7yd000qd7qwk0pc4260",
+      "mediaId": "seed_editorial_3",
+      "variantName": "THUMBNAIL",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-3.webp",
+      "width": 150,
+      "height": 100,
+      "fileSize": 8200,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.157Z",
+      "updatedAt": "2026-12-30T04:38:33.157Z"
+    },
+    {
+      "id": "cmy9na7yh000sd7qwluupr8iv",
+      "mediaId": "seed_editorial_3",
+      "variantName": "MEDIUM",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-3.webp",
+      "width": 640,
+      "height": 360,
+      "fileSize": 48600,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.161Z",
+      "updatedAt": "2026-12-30T04:38:33.161Z"
+    },
+    {
+      "id": "cmy9na7yp000ud7qw04r5apw6",
+      "mediaId": "seed_editorial_3",
+      "variantName": "LARGE",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-3.webp",
+      "width": 1600,
+      "height": 1200,
+      "fileSize": 156800,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.169Z",
+      "updatedAt": "2026-12-30T04:38:33.169Z"
+    },
+    {
+      "id": "cmy9na7z5000yd7qwutb8eaij",
+      "mediaId": "seed_editorial_4",
+      "variantName": "THUMBNAIL",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-4.webp",
+      "width": 150,
+      "height": 100,
+      "fileSize": 8200,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.185Z",
+      "updatedAt": "2026-12-30T04:38:33.185Z"
+    },
+    {
+      "id": "cmy9na7z90010d7qwmp2ai4zb",
+      "mediaId": "seed_editorial_4",
+      "variantName": "MEDIUM",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-4.webp",
+      "width": 640,
+      "height": 360,
+      "fileSize": 48600,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.190Z",
+      "updatedAt": "2026-12-30T04:38:33.190Z"
+    },
+    {
+      "id": "cmy9na7zd0012d7qwirlcddj9",
+      "mediaId": "seed_editorial_4",
+      "variantName": "LARGE",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-4.webp",
+      "width": 1600,
+      "height": 900,
+      "fileSize": 192600,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.193Z",
+      "updatedAt": "2026-12-30T04:38:33.193Z"
+    },
+    {
+      "id": "cmy9na7zr0016d7qwfhvcw508",
+      "mediaId": "seed_editorial_5",
+      "variantName": "THUMBNAIL",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-5.webp",
+      "width": 150,
+      "height": 100,
+      "fileSize": 8200,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.207Z",
+      "updatedAt": "2026-12-30T04:38:33.207Z"
+    },
+    {
+      "id": "cmy9na7zv0018d7qwhfpx0r0e",
+      "mediaId": "seed_editorial_5",
+      "variantName": "MEDIUM",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-5.webp",
+      "width": 640,
+      "height": 360,
+      "fileSize": 48600,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.211Z",
+      "updatedAt": "2026-12-30T04:38:33.211Z"
+    },
+    {
+      "id": "cmy9na806001ad7qwz0i72sig",
+      "mediaId": "seed_editorial_5",
+      "variantName": "LARGE",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-5.webp",
+      "width": 1600,
+      "height": 900,
+      "fileSize": 142900,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.222Z",
+      "updatedAt": "2026-12-30T04:38:33.222Z"
+    },
+    {
+      "id": "cmy9na80o001ed7qwbao63vir",
+      "mediaId": "seed_editorial_6",
+      "variantName": "THUMBNAIL",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-6.webp",
+      "width": 150,
+      "height": 100,
+      "fileSize": 8200,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.240Z",
+      "updatedAt": "2026-12-30T04:38:33.240Z"
+    },
+    {
+      "id": "cmy9na80s001gd7qw3u68ol45",
+      "mediaId": "seed_editorial_6",
+      "variantName": "MEDIUM",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-6.webp",
+      "width": 640,
+      "height": 360,
+      "fileSize": 48600,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.245Z",
+      "updatedAt": "2026-12-30T04:38:33.245Z"
+    },
+    {
+      "id": "cmy9na80z001id7qwgopbnj83",
+      "mediaId": "seed_editorial_6",
+      "variantName": "LARGE",
+      "format": "webp",
+      "storageKey": "public/images/editorial/editorial-6.webp",
+      "width": 1600,
+      "height": 900,
+      "fileSize": 189400,
+      "status": "READY",
+      "createdAt": "2026-12-30T04:38:33.251Z",
+      "updatedAt": "2026-12-30T04:38:33.251Z"
+    }
+  ],
+  "mediaMetadata": [
+    {
+      "id": "cmy9na7vy0008d7qwt51lf3ef",
+      "mediaId": "seed_editorial_1",
+      "altText": "Meja kayu jati dengan buku catatan, pena, kacamata baca, dan secangkir kopi hitam di cahaya pagi",
+      "title": "Meja Kerja Jurnalis & Catatan Pagi",
+      "caption": "Ruang sunyi tempat gagasan ditulis sebelum hari menjadi riuh.",
+      "description": null,
+      "copyright": "© 2026 Goenawan Permadi",
+      "credit": "Arsip Editorial Goenawan Permadi",
+      "updatedAt": "2026-12-30T04:38:33.070Z"
+    },
+    {
+      "id": "cmy9na7x4000gd7qwzm9v4b9s",
+      "mediaId": "seed_editorial_2",
+      "altText": "Pembicara senior menyampaikan gagasan di podium kayu di hadapan peserta diskusi budaya Indonesia",
+      "title": "Forum Diskusi & Kepemimpinan Publik",
+      "caption": "Dialog terbuka di ruang publik mempertemukan pengalaman dan generasi baru.",
+      "description": null,
+      "copyright": "© 2026 Goenawan Permadi",
+      "credit": "Dokumentasi Forum Gagasan Jawa Tengah",
+      "updatedAt": "2026-12-30T04:38:33.113Z"
+    },
+    {
+      "id": "cmy9na7y9000od7qwa82hssft",
+      "mediaId": "seed_editorial_3",
+      "altText": "Tumpukan buku sampul keras minimalis berwarna tanah di atas meja batu studio dengan cahaya jendela lembut",
+      "title": "Tumpukan Buku & Monograf Karya",
+      "caption": "Kumpulan buku dan monograf yang merangkum perjalanan pemikiran selama puluhan tahun.",
+      "description": null,
+      "copyright": "© 2026 Goenawan Permadi",
+      "credit": "Pustaka Karya Goenawan Permadi",
+      "updatedAt": "2026-12-30T04:38:33.153Z"
+    },
+    {
+      "id": "cmy9na7yz000wd7qw5a1jqpsh",
+      "mediaId": "seed_editorial_4",
+      "altText": "Suasana tenang Kota Lama Semarang di pagi hari berkabut keemasan dengan arsitektur bata kolonial",
+      "title": "Kota Lama Semarang di Kabut Pagi",
+      "caption": "Semarang, kota tempat akar jurnalisme dan ingatan kolektif bertumbuh.",
+      "description": null,
+      "copyright": "© 2026 Goenawan Permadi",
+      "credit": "Dokumentasi Kota Semarang",
+      "updatedAt": "2026-12-30T04:38:33.179Z"
+    },
+    {
+      "id": "cmy9na7zn0014d7qw2z0ehmn0",
+      "mediaId": "seed_editorial_5",
+      "altText": "Ilustrasi editorial bernuansa hijau hutan dan putih gading menampilkan lentera menyala di dermaga tenang menghadap ombak malam",
+      "title": "Ilustrasi Lentera di Atas Ombak Malam",
+      "caption": "Secercah kejernihan di tengah arus informasi yang terus bergerak.",
+      "description": null,
+      "copyright": "© 2026 Goenawan Permadi",
+      "credit": "Ilustrasi Editorial Goenawan Permadi",
+      "updatedAt": "2026-12-30T04:38:33.203Z"
+    },
+    {
+      "id": "cmy9na80i001cd7qw5k6wyzsw",
+      "mediaId": "seed_editorial_6",
+      "altText": "Ruang baca klasik Indonesia dengan rak buku kayu jati tinggi dan cahaya matahari sore menembus jendela krepyak",
+      "title": "Perpustakaan & Ruang Baca Kayu Jati",
+      "caption": "Membaca perlahan adalah cara paling jujur untuk merawat akal sehat.",
+      "description": null,
+      "copyright": "© 2026 Goenawan Permadi",
+      "credit": "Pustaka Pribadi Goenawan Permadi",
+      "updatedAt": "2026-12-30T04:38:33.235Z"
+    }
+  ],
+  "articles": [
+    {
+      "id": "cmy9na82e001td7qwhjrmme0b",
+      "title": "Menjaga Kejernihan di Tengah Riuhnya Informasi",
+      "slug": "menjaga-kejernihan-di-tengah-riuhnya-informasi",
+      "excerpt": "Mengapa berhenti sejenak sebelum bereaksi adalah bentuk kecerdasan emosional dan literasi paling penting di era digital.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Setiap pagi kita bangun dan langsung disambut ratusan potongan kabar yang berebut perhatian. Sebagian besar hadir dengan nada mendesak, seolah-olah dunia akan runtuh jika kita tidak segera berkomentar dalam lima menit pertama.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b2",
+          "text": "Jeda Sebagai Disiplin Berpikir",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "id": "b3",
+          "text": "Dalam pengalaman panjang di ruang redaksi, keputusan terbaik jarang lahir dari ketergesaan. Ketika kita memberi jarak beberapa jam antara menerima kabar dan menyimpulkan makna, banyak hal yang semula tampak genting ternyata hanyalah riak permukaan.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b4",
+          "text": "Jangan tergesa menjawab dunia sebelum kamu selesai mendengarkan duduk perkaranya dengan jernih.",
+          "type": "quote",
+          "attribution": "Goenawan Permadi"
+        },
+        {
+          "id": "b5",
+          "text": "Tiga Kebiasaan Sederhana Merawat Akal Sehat",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "id": "b6",
+          "type": "list",
+          "items": [
+            "Mulai hari dengan membaca tulisan utuh, bukan potongan judul yang memancing emosi.",
+            "Biasakan memverifikasi konteks sebelum membagikan ulang sebuah pernyataan.",
+            "Sisihkan waktu sunyi tanpa layar untuk menuliskan pikiran sendiri."
+          ],
+          "style": "ordered"
+        },
+        {
+          "id": "b7",
+          "text": "Pada akhirnya, kejernihan adalah hadiah yang kita berikan bukan hanya bagi diri sendiri, tetapi juga bagi orang-orang yang berinteraksi dengan kita setiap hari.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Setiap pagi kita bangun dan langsung disambut ratusan potongan kabar yang berebut perhatian. Sebagian besar hadir dengan nada mendesak, seolah-olah dunia akan runtuh jika kita tidak segera berkomentar dalam lima menit pertama.\n\nJeda Sebagai Disiplin Berpikir\n\nDalam pengalaman panjang di ruang redaksi, keputusan terbaik jarang lahir dari ketergesaan. Ketika kita memberi jarak beberapa jam antara menerima kabar dan menyimpulkan makna, banyak hal yang semula tampak genting ternyata hanyalah riak permukaan.\n\nJangan tergesa menjawab dunia sebelum kamu selesai mendengarkan duduk perkaranya dengan jernih.\n\nTiga Kebiasaan Sederhana Merawat Akal Sehat\n\nMulai hari dengan membaca tulisan utuh, bukan potongan judul yang memancing emosi. Biasakan memverifikasi konteks sebelum membagikan ulang sebuah pernyataan. Sisihkan waktu sunyi tanpa layar untuk menuliskan pikiran sendiri.\n\nPada akhirnya, kejernihan adalah hadiah yang kita berikan bukan hanya bagi diri sendiri, tetapi juga bagi orang-orang yang berinteraksi dengan kita setiap hari.",
+      "footnotesJson": [
+        {
+          "text": "Kejernihan bukan berarti ketiadaan masalah, melainkan kemampuan melihat persoalan tanpa dikuasai oleh kepanikan sesaat.",
+          "source": "Catatan Pagi Redaksi, Semarang 2025"
+        },
+        {
+          "text": "Kecepatan arus informasi tidak pernah menggantikan kedalaman pemahaman manusia.",
+          "source": "Esai Ruang Publik, 2024"
+        }
+      ],
+      "kind": "ARTICLE",
+      "isPopular": true,
+      "readingTime": 6,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-03-18T08:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6rm0000d7qwt3r771pc",
+      "featuredMediaId": "seed_editorial_5",
+      "ogMediaId": "seed_editorial_5",
+      "metaTitle": "Menjaga Kejernihan di Tengah Riuhnya Informasi",
+      "metaDescription": "Mengapa berhenti sejenak sebelum bereaksi adalah bentuk kecerdasan emosional dan literasi paling penting di era digital.",
+      "canonicalUrl": null,
+      "ogTitle": "Menjaga Kejernihan di Tengah Riuhnya Informasi",
+      "ogDescription": "Mengapa berhenti sejenak sebelum bereaksi adalah bentuk kecerdasan emosional dan literasi paling penting di era digital.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.302Z",
+      "updatedAt": "2026-12-30T04:38:33.302Z"
+    },
+    {
+      "id": "cmy9na83m001xd7qww35of0ef",
+      "title": "Tentang Kebaikan yang Tidak Perlu Riuh",
+      "slug": "tentang-kebaikan-yang-tidak-perlu-riuh",
+      "excerpt": "Kebaikan yang paling tahan lama sering kali tumbuh di ruang yang sunyi, tanpa panggung dan tanpa tuntutan tepuk tangan.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Kita hidup di masa ketika hampir setiap tindakan baik segera diikuti kamera dan keterangan panjang. Tidak ada yang salah dengan berbagi inspirasi, namun kita perlu waspada ketika niat menolong perlahan bergeser menjadi kebutuhan akan pengakuan.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b2",
+          "text": "Ketulusan yang Mengakar",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "id": "b3",
+          "text": "Di banyak sudut kota, ada guru-guru, penjaga perpustakaan desa, dan warga biasa yang merawat kebaikan puluhan tahun tanpa pernah masuk tajuk berita. Merekalah penopang sunyi yang menjaga peradaban tetap hangat.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b4",
+          "text": "Berbuat baiklah seperti akar pohon: tidak terlihat oleh mata, namun menghidupi seluruh dahan dan daun.",
+          "type": "quote",
+          "attribution": "Catatan Harian"
+        },
+        {
+          "id": "b5",
+          "text": "Saat kita berlatih melakukan satu kebaikan kecil setiap hari tanpa perlu diketahui siapa pun, di situlah karakter kita sedang ditempa menjadi lebih utuh.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Kita hidup di masa ketika hampir setiap tindakan baik segera diikuti kamera dan keterangan panjang. Tidak ada yang salah dengan berbagi inspirasi, namun kita perlu waspada ketika niat menolong perlahan bergeser menjadi kebutuhan akan pengakuan.\n\nKetulusan yang Mengakar\n\nDi banyak sudut kota, ada guru-guru, penjaga perpustakaan desa, dan warga biasa yang merawat kebaikan puluhan tahun tanpa pernah masuk tajuk berita. Merekalah penopang sunyi yang menjaga peradaban tetap hangat.\n\nBerbuat baiklah seperti akar pohon: tidak terlihat oleh mata, namun menghidupi seluruh dahan dan daun.\n\nSaat kita berlatih melakukan satu kebaikan kecil setiap hari tanpa perlu diketahui siapa pun, di situlah karakter kita sedang ditempa menjadi lebih utuh.",
+      "footnotesJson": [
+        {
+          "text": "Ukuran kebaikan bukan seberapa ramai ia dibicarakan, melainkan seberapa tenang hati orang yang menerimanya.",
+          "source": "Refleksi Akhir Pekan, 2025"
+        }
+      ],
+      "kind": "ARTICLE",
+      "isPopular": true,
+      "readingTime": 5,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-02-24T08:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6rm0000d7qwt3r771pc",
+      "featuredMediaId": "seed_editorial_1",
+      "ogMediaId": "seed_editorial_1",
+      "metaTitle": "Tentang Kebaikan yang Tidak Perlu Riuh",
+      "metaDescription": "Kebaikan yang paling tahan lama sering kali tumbuh di ruang yang sunyi, tanpa panggung dan tanpa tuntutan tepuk tangan.",
+      "canonicalUrl": null,
+      "ogTitle": "Tentang Kebaikan yang Tidak Perlu Riuh",
+      "ogDescription": "Kebaikan yang paling tahan lama sering kali tumbuh di ruang yang sunyi, tanpa panggung dan tanpa tuntutan tepuk tangan.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.346Z",
+      "updatedAt": "2026-12-30T04:38:33.346Z"
+    },
+    {
+      "id": "cmy9na84e0021d7qw6he6h2st",
+      "title": "Seni Membaca Pelan di Zaman Serba Cepat",
+      "slug": "seni-membaca-pelan-di-zaman-serba-cepat",
+      "excerpt": "Mengembalikan kenikmatan membaca buku secara utuh agar pikiran tidak terus-menerus terpecah oleh notifikasi.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Banyak orang mengeluh tidak lagi sanggup menyelesaikan satu bab buku tanpa melirik ponsel setiap tiga menit. Gejala ini bukan karena kita kehilangan minat belajar, melainkan karena otot perhatian kita jarang dilatih untuk bertahan lama.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b2",
+          "text": "Membangun Ruang Baca Pribadi",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "id": "b3",
+          "text": "Cukup sisihkan dua puluh menit menjelang malam dengan lampu hangat dan pensil di tangan. Garis bawahi kalimat yang menggugah, lalu tuliskan satu paragraf tanggapan di buku catatan. Dalam sebulan, cara kita berpikir dan berbicara akan terasa jauh lebih tertata.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Banyak orang mengeluh tidak lagi sanggup menyelesaikan satu bab buku tanpa melirik ponsel setiap tiga menit. Gejala ini bukan karena kita kehilangan minat belajar, melainkan karena otot perhatian kita jarang dilatih untuk bertahan lama.\n\nMembangun Ruang Baca Pribadi\n\nCukup sisihkan dua puluh menit menjelang malam dengan lampu hangat dan pensil di tangan. Garis bawahi kalimat yang menggugah, lalu tuliskan satu paragraf tanggapan di buku catatan. Dalam sebulan, cara kita berpikir dan berbicara akan terasa jauh lebih tertata.",
+      "footnotesJson": [
+        {
+          "text": "Membaca pelan memungkinkan pembaca berdialog dengan penulis, bukan sekadar memindai kata kunci.",
+          "source": "Pengantar Diskusi Literasi Semarang, 2024"
+        }
+      ],
+      "kind": "ARTICLE",
+      "isPopular": false,
+      "readingTime": 7,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-01-19T08:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6sk0002d7qwo6pa9u55",
+      "featuredMediaId": "seed_editorial_6",
+      "ogMediaId": "seed_editorial_6",
+      "metaTitle": "Seni Membaca Pelan di Zaman Serba Cepat",
+      "metaDescription": "Mengembalikan kenikmatan membaca buku secara utuh agar pikiran tidak terus-menerus terpecah oleh notifikasi.",
+      "canonicalUrl": null,
+      "ogTitle": "Seni Membaca Pelan di Zaman Serba Cepat",
+      "ogDescription": "Mengembalikan kenikmatan membaca buku secara utuh agar pikiran tidak terus-menerus terpecah oleh notifikasi.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.374Z",
+      "updatedAt": "2026-12-30T04:38:33.374Z"
+    },
+    {
+      "id": "cmy9na85a0025d7qwvgohvyko",
+      "title": "Etika Ruang Redaksi dan Masa Depan Pers Lokal",
+      "slug": "etika-ruang-redaksi-dan-masa-depan-pers-lokal",
+      "excerpt": "Di tengah gempuran algoritma, mengapa jurnalisme lokal yang akurat dan berempati justru semakin dibutuhkan masyarakat.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Media lokal memiliki kedekatan yang tidak dimiliki platform global: ia mengenal nama jalan, sejarah kampung, dan denyut persoalan warganya. Ketika pers lokal melemah, masyarakat kehilangan cermin yang jujur atas lingkungannya sendiri.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b2",
+          "text": "Kembali ke Disiplin Verifikasi",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "id": "b3",
+          "text": "Tantangan terbesar jurnalisme hari ini bukan kekurangan berita, melainkan godaan untuk mengorbankan akurasi demi kecepatan klik. Ruang redaksi yang bertahan selalu memegang prinsip sederhana: lebih baik terlambat lima menit dengan fakta utuh daripada tercepat namun menyesatkan.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b4",
+          "type": "list",
+          "items": [
+            "Konfirmasi minimal dua sumber independen untuk isu berdampak publik.",
+            "Pisahkan secara tegas antara laporan fakta, opini, dan advertorial.",
+            "Beri ruang hak jawab yang proporsional bagi semua pihak."
+          ],
+          "style": "unordered"
+        }
+      ],
+      "contentText": "Media lokal memiliki kedekatan yang tidak dimiliki platform global: ia mengenal nama jalan, sejarah kampung, dan denyut persoalan warganya. Ketika pers lokal melemah, masyarakat kehilangan cermin yang jujur atas lingkungannya sendiri.\n\nKembali ke Disiplin Verifikasi\n\nTantangan terbesar jurnalisme hari ini bukan kekurangan berita, melainkan godaan untuk mengorbankan akurasi demi kecepatan klik. Ruang redaksi yang bertahan selalu memegang prinsip sederhana: lebih baik terlambat lima menit dengan fakta utuh daripada tercepat namun menyesatkan.\n\nKonfirmasi minimal dua sumber independen untuk isu berdampak publik. Pisahkan secara tegas antara laporan fakta, opini, dan advertorial. Beri ruang hak jawab yang proporsional bagi semua pihak.",
+      "footnotesJson": [
+        {
+          "text": "Kepercayaan publik adalah satu-satunya mata uang yang tidak bisa dibeli oleh iklan maupun algoritma.",
+          "source": "Forum Pemimpin Redaksi Jawa Tengah, 2025"
+        },
+        {
+          "text": "Verifikasi adalah jantung jurnalisme; tanpa verifikasi, berita hanyalah desas-desus yang dicetak rapi.",
+          "source": "Pedoman Etika Penulisan, 2023"
+        }
+      ],
+      "kind": "ARTICLE",
+      "isPopular": true,
+      "readingTime": 8,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-03-05T08:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6sb0001d7qwylxg0k91",
+      "featuredMediaId": "seed_editorial_4",
+      "ogMediaId": "seed_editorial_4",
+      "metaTitle": "Etika Ruang Redaksi dan Masa Depan Pers Lokal",
+      "metaDescription": "Di tengah gempuran algoritma, mengapa jurnalisme lokal yang akurat dan berempati justru semakin dibutuhkan masyarakat.",
+      "canonicalUrl": null,
+      "ogTitle": "Etika Ruang Redaksi dan Masa Depan Pers Lokal",
+      "ogDescription": "Di tengah gempuran algoritma, mengapa jurnalisme lokal yang akurat dan berempati justru semakin dibutuhkan masyarakat.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.406Z",
+      "updatedAt": "2026-12-30T04:38:33.406Z"
+    },
+    {
+      "id": "cmy9na8650029d7qwcmm24cbv",
+      "title": "Menulis Berita dengan Empati Tanpa Kehilangan Objektivitas",
+      "slug": "menulis-berita-dengan-empati-tanpa-kehilangan-objektivitas",
+      "excerpt": "Objektivitas bukan berarti dingin dan tak peduli; ia adalah keberanian menyampaikan fakta secara adil sambil menghormati martabat manusia.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Sering muncul anggapan bahwa jurnalis yang baik harus sepenuhnya berjarak hingga kehilangan kepekaan rasa. Padahal, empati justru membantu wartawan mengajukan pertanyaan yang tepat dan menghindari sensasionalisme yang melukai korban.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b2",
+          "text": "Bahasa yang Jernih, Bukan Menghakimi",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "id": "b3",
+          "text": "Pemilihan kata yang presisi memperlihatkan integritas penulis. Ketika fakta disusun dengan jujur dan jernih, pembaca memiliki ruang merdeka untuk menarik kesimpulan tanpa merasa digurui.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Sering muncul anggapan bahwa jurnalis yang baik harus sepenuhnya berjarak hingga kehilangan kepekaan rasa. Padahal, empati justru membantu wartawan mengajukan pertanyaan yang tepat dan menghindari sensasionalisme yang melukai korban.\n\nBahasa yang Jernih, Bukan Menghakimi\n\nPemilihan kata yang presisi memperlihatkan integritas penulis. Ketika fakta disusun dengan jujur dan jernih, pembaca memiliki ruang merdeka untuk menarik kesimpulan tanpa merasa digurui.",
+      "footnotesJson": [
+        {
+          "text": "Setiap angka statistik dalam laporan bencana atau ekonomi selalu mewakili wajah manusia yang nyata.",
+          "source": "Kuliah Umum Jurnalisme, 2024"
+        }
+      ],
+      "kind": "ARTICLE",
+      "isPopular": false,
+      "readingTime": 6,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-02-09T08:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6rm0000d7qwt3r771pc",
+      "featuredMediaId": "seed_editorial_1",
+      "ogMediaId": "seed_editorial_1",
+      "metaTitle": "Menulis Berita dengan Empati Tanpa Kehilangan Objektivitas",
+      "metaDescription": "Objektivitas bukan berarti dingin dan tak peduli; ia adalah keberanian menyampaikan fakta secara adil sambil menghormati martabat manusia.",
+      "canonicalUrl": null,
+      "ogTitle": "Menulis Berita dengan Empati Tanpa Kehilangan Objektivitas",
+      "ogDescription": "Objektivitas bukan berarti dingin dan tak peduli; ia adalah keberanian menyampaikan fakta secara adil sambil menghormati martabat manusia.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.437Z",
+      "updatedAt": "2026-12-30T04:38:33.437Z"
+    },
+    {
+      "id": "cmy9na86u002dd7qw6c7od625",
+      "title": "Transformasi Media Cetak ke Ekosistem Digital",
+      "slug": "transformasi-media-cetak-ke-ekosistem-digital",
+      "excerpt": "Pelajaran penting dari peralihan industri surat kabar menuju media multiplatform yang berkelanjutan.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Transformasi digital bukan sekadar memindahkan naskah koran ke situs web. Ia menuntut perubahan budaya kerja, cara mendengar pembaca, dan keberanian membangun model bisnis yang menghargai kualitas konten.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b2",
+          "text": "Komunitas Sebagai Aset Utama",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "id": "b3",
+          "text": "Media yang tumbuh sehat di era digital adalah media yang membangun hubungan jangka panjang dengan pembacanya melalui buletin berkala, forum luring, dan liputan mendalam yang tidak lekang dalam satu hari.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Transformasi digital bukan sekadar memindahkan naskah koran ke situs web. Ia menuntut perubahan budaya kerja, cara mendengar pembaca, dan keberanian membangun model bisnis yang menghargai kualitas konten.\n\nKomunitas Sebagai Aset Utama\n\nMedia yang tumbuh sehat di era digital adalah media yang membangun hubungan jangka panjang dengan pembacanya melalui buletin berkala, forum luring, dan liputan mendalam yang tidak lekang dalam satu hari.",
+      "footnotesJson": [
+        {
+          "text": "Kertas boleh berubah menjadi layar, tetapi ruh jurnalisme tetap sama: melayani kepentingan publik.",
+          "source": "Simposium Media Daerah, 2024"
+        }
+      ],
+      "kind": "ARTICLE",
+      "isPopular": false,
+      "readingTime": 7,
+      "status": "PUBLISHED",
+      "publishedAt": "2025-12-28T08:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6sb0001d7qwylxg0k91",
+      "featuredMediaId": "seed_editorial_3",
+      "ogMediaId": "seed_editorial_3",
+      "metaTitle": "Transformasi Media Cetak ke Ekosistem Digital",
+      "metaDescription": "Pelajaran penting dari peralihan industri surat kabar menuju media multiplatform yang berkelanjutan.",
+      "canonicalUrl": null,
+      "ogTitle": "Transformasi Media Cetak ke Ekosistem Digital",
+      "ogDescription": "Pelajaran penting dari peralihan industri surat kabar menuju media multiplatform yang berkelanjutan.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.462Z",
+      "updatedAt": "2026-12-30T04:38:33.462Z"
+    },
+    {
+      "id": "cmy9na87p002hd7qwzkygpdn6",
+      "title": "Kepemimpinan yang Mendengar Sebelum Memutuskan",
+      "slug": "kepemimpinan-yang-mendengar-sebelum-memutuskan",
+      "excerpt": "Pemimpin yang kuat bukanlah yang paling lantang berbicara di ruang rapat, melainkan yang paling jernih menangkap suara yang tak terucap.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Di banyak organisasi, semakin tinggi jabatan seseorang, semakin sedikit kabar jujur yang sampai ke mejanya. Orang-orang di sekitar cenderung menyampaikan kabar yang menyenangkan, sementara persoalan mendasar menumpuk di bawah permukaan.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b2",
+          "text": "Menciptakan Ruang Aman untuk Berbeda Pendapat",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "id": "b3",
+          "text": "Seorang pemimpin perlu sengaja turun ke lapangan, duduk setara dengan tim pelaksana, dan bertanya tanpa nada menghakimi. Dari percakapan yang tulus seperti inilah keputusan strategis yang membumi dapat dirumuskan.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b4",
+          "text": "Kewibawaan lahir dari konsistensi antara ucapan dan tindakan, bukan dari jarak yang dibangun di balik jabatan.",
+          "type": "quote",
+          "attribution": "Goenawan Permadi"
+        }
+      ],
+      "contentText": "Di banyak organisasi, semakin tinggi jabatan seseorang, semakin sedikit kabar jujur yang sampai ke mejanya. Orang-orang di sekitar cenderung menyampaikan kabar yang menyenangkan, sementara persoalan mendasar menumpuk di bawah permukaan.\n\nMenciptakan Ruang Aman untuk Berbeda Pendapat\n\nSeorang pemimpin perlu sengaja turun ke lapangan, duduk setara dengan tim pelaksana, dan bertanya tanpa nada menghakimi. Dari percakapan yang tulus seperti inilah keputusan strategis yang membumi dapat dirumuskan.\n\nKewibawaan lahir dari konsistensi antara ucapan dan tindakan, bukan dari jarak yang dibangun di balik jabatan.",
+      "footnotesJson": [
+        {
+          "text": "Organisasi sering gagal bukan karena kurangnya ide brilian, melainkan karena pemimpinnya berhenti mendengar kenyataan di lapangan.",
+          "source": "Catatan Konsultansi Organisasi, 2025"
+        }
+      ],
+      "kind": "ARTICLE",
+      "isPopular": true,
+      "readingTime": 6,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-03-11T08:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6sb0001d7qwylxg0k91",
+      "featuredMediaId": "seed_editorial_2",
+      "ogMediaId": "seed_editorial_2",
+      "metaTitle": "Kepemimpinan yang Mendengar Sebelum Memutuskan",
+      "metaDescription": "Pemimpin yang kuat bukanlah yang paling lantang berbicara di ruang rapat, melainkan yang paling jernih menangkap suara yang tak terucap.",
+      "canonicalUrl": null,
+      "ogTitle": "Kepemimpinan yang Mendengar Sebelum Memutuskan",
+      "ogDescription": "Pemimpin yang kuat bukanlah yang paling lantang berbicara di ruang rapat, melainkan yang paling jernih menangkap suara yang tak terucap.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.493Z",
+      "updatedAt": "2026-12-30T04:38:33.493Z"
+    },
+    {
+      "id": "cmy9na88j002ld7qwngz8vmlr",
+      "title": "Membangun Komunikasi Publik yang Jujur di Saat Krisis",
+      "slug": "membangun-komunikasi-publik-yang-jujur-di-saat-krisis",
+      "excerpt": "Prinsip komunikasi transparan ketika institusi menghadapi tekanan dan sorotan masyarakat luas.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Masyarakat jauh lebih pemaaf terhadap institusi yang mengakui kekeliruan secara terbuka dan segera memperbaikinya, dibandingkan institusi yang sibuk menyusun alasan berbelit-belit.",
+          "type": "paragraph"
+        },
+        {
+          "id": "b2",
+          "text": "Empat Langkah Komunikasi Krisis",
+          "type": "heading",
+          "level": 2
+        },
+        {
+          "id": "b3",
+          "type": "list",
+          "items": [
+            "Akui situasi dengan fakta yang telah terverifikasi.",
+            "Tunjukkan empati nyata kepada pihak yang terdampak.",
+            "Sampaikan langkah perbaikan konkret beserta tenggat waktunya.",
+            "Laporkan perkembangan secara berkala hingga persoalan tuntas."
+          ],
+          "style": "ordered"
+        }
+      ],
+      "contentText": "Masyarakat jauh lebih pemaaf terhadap institusi yang mengakui kekeliruan secara terbuka dan segera memperbaikinya, dibandingkan institusi yang sibuk menyusun alasan berbelit-belit.\n\nEmpat Langkah Komunikasi Krisis\n\nAkui situasi dengan fakta yang telah terverifikasi. Tunjukkan empati nyata kepada pihak yang terdampak. Sampaikan langkah perbaikan konkret beserta tenggat waktunya. Laporkan perkembangan secara berkala hingga persoalan tuntas.",
+      "footnotesJson": [
+        {
+          "text": "Dalam krisis, menutupi kesalahan hampir selalu menimbulkan kerusakan yang jauh lebih besar daripada kesalahan itu sendiri.",
+          "source": "Modul Komunikasi Krisis, 2025"
+        }
+      ],
+      "kind": "ARTICLE",
+      "isPopular": false,
+      "readingTime": 5,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-01-30T08:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6sb0001d7qwylxg0k91",
+      "featuredMediaId": "seed_editorial_2",
+      "ogMediaId": "seed_editorial_2",
+      "metaTitle": "Membangun Komunikasi Publik yang Jujur di Saat Krisis",
+      "metaDescription": "Prinsip komunikasi transparan ketika institusi menghadapi tekanan dan sorotan masyarakat luas.",
+      "canonicalUrl": null,
+      "ogTitle": "Membangun Komunikasi Publik yang Jujur di Saat Krisis",
+      "ogDescription": "Prinsip komunikasi transparan ketika institusi menghadapi tekanan dan sorotan masyarakat luas.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.522Z",
+      "updatedAt": "2026-12-30T04:38:33.522Z"
+    },
+    {
+      "id": "cmy9na89e002pd7qw294aucih",
+      "title": "Merawat Regenerasi dan Estafet Gagasan",
+      "slug": "merawat-regenerasi-dan-estafet-gagasan",
+      "excerpt": "Keberhasilan sejati seorang senior diukur dari seberapa siap generasi berikutnya melampaui capaian hari ini.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Tidak ada karya besar yang selesai dalam satu generasi. Tugas kita bukan menggenggam peran selama mungkin, melainkan menyiapkan ruang tumbuh agar anak-anak muda bisa melangkah lebih jauh dengan fondasi nilai yang kokoh.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Tidak ada karya besar yang selesai dalam satu generasi. Tugas kita bukan menggenggam peran selama mungkin, melainkan menyiapkan ruang tumbuh agar anak-anak muda bisa melangkah lebih jauh dengan fondasi nilai yang kokoh.",
+      "footnotesJson": [
+        {
+          "text": "Estafet gagasan membutuhkan kerendahan hati generasi lama untuk memberi panggung dan keberanian generasi baru untuk memikul tanggung jawab.",
+          "source": "Pidato Kebudayaan Semarang, 2024"
+        }
+      ],
+      "kind": "ARTICLE",
+      "isPopular": false,
+      "readingTime": 5,
+      "status": "PUBLISHED",
+      "publishedAt": "2025-11-22T08:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6sk0002d7qwo6pa9u55",
+      "featuredMediaId": "seed_editorial_6",
+      "ogMediaId": "seed_editorial_6",
+      "metaTitle": "Merawat Regenerasi dan Estafet Gagasan",
+      "metaDescription": "Keberhasilan sejati seorang senior diukur dari seberapa siap generasi berikutnya melampaui capaian hari ini.",
+      "canonicalUrl": null,
+      "ogTitle": "Merawat Regenerasi dan Estafet Gagasan",
+      "ogDescription": "Keberhasilan sejati seorang senior diukur dari seberapa siap generasi berikutnya melampaui capaian hari ini.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.554Z",
+      "updatedAt": "2026-12-30T04:38:33.554Z"
+    },
+    {
+      "id": "cmy9na8ac002td7qwef1a2txu",
+      "title": "Surat Pagi #14: Mengapa Kita Perlu Menulis Jurnal Harian",
+      "slug": "surat-pagi-14-mengapa-kita-perlu-menulis-jurnal-harian",
+      "excerpt": "Catatan singkat mingguan tentang kebiasaan menulis tiga paragraf setiap pagi untuk merapikan pikiran.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Sahabat pembaca, minggu ini saya kembali membuka buku catatan lama dari lima tahun silam. Betapa banyak kekhawatiran yang dulu terasa besar, ternyata telah terlewati dengan baik. Menulis jurnal membantu kita melihat hidup dengan perspektif yang lebih lapang.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Sahabat pembaca, minggu ini saya kembali membuka buku catatan lama dari lima tahun silam. Betapa banyak kekhawatiran yang dulu terasa besar, ternyata telah terlewati dengan baik. Menulis jurnal membantu kita melihat hidup dengan perspektif yang lebih lapang.",
+      "footnotesJson": [],
+      "kind": "BLOG",
+      "isPopular": false,
+      "readingTime": 3,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-03-22T07:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6rm0000d7qwt3r771pc",
+      "featuredMediaId": "seed_editorial_1",
+      "ogMediaId": "seed_editorial_1",
+      "metaTitle": "Surat Pagi #14: Mengapa Kita Perlu Menulis Jurnal Harian",
+      "metaDescription": "Catatan singkat mingguan tentang kebiasaan menulis tiga paragraf setiap pagi untuk merapikan pikiran.",
+      "canonicalUrl": null,
+      "ogTitle": "Surat Pagi #14: Mengapa Kita Perlu Menulis Jurnal Harian",
+      "ogDescription": "Catatan singkat mingguan tentang kebiasaan menulis tiga paragraf setiap pagi untuk merapikan pikiran.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.589Z",
+      "updatedAt": "2026-12-30T04:38:33.589Z"
+    },
+    {
+      "id": "cmy9na8b4002xd7qwn2gdnyrp",
+      "title": "Surat Pagi #13: Kopi Hitam dan Percakapan di Kota Lama",
+      "slug": "surat-pagi-13-kopi-hitam-dan-percakapan-di-kota-lama",
+      "excerpt": "Obrolan hangat bersama penulis muda Semarang tentang masa depan buku cetak dan ruang diskusi independen.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Pagi tadi di sudut Kota Lama Semarang, saya berbincang dengan beberapa pegiat literasi muda. Semangat mereka merawat komunitas baca meyakinkan saya bahwa tradisi berpikir mendalam tidak pernah benar-benar padam.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Pagi tadi di sudut Kota Lama Semarang, saya berbincang dengan beberapa pegiat literasi muda. Semangat mereka merawat komunitas baca meyakinkan saya bahwa tradisi berpikir mendalam tidak pernah benar-benar padam.",
+      "footnotesJson": [],
+      "kind": "BLOG",
+      "isPopular": false,
+      "readingTime": 4,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-03-15T07:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6rm0000d7qwt3r771pc",
+      "featuredMediaId": "seed_editorial_4",
+      "ogMediaId": "seed_editorial_4",
+      "metaTitle": "Surat Pagi #13: Kopi Hitam dan Percakapan di Kota Lama",
+      "metaDescription": "Obrolan hangat bersama penulis muda Semarang tentang masa depan buku cetak dan ruang diskusi independen.",
+      "canonicalUrl": null,
+      "ogTitle": "Surat Pagi #13: Kopi Hitam dan Percakapan di Kota Lama",
+      "ogDescription": "Obrolan hangat bersama penulis muda Semarang tentang masa depan buku cetak dan ruang diskusi independen.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.616Z",
+      "updatedAt": "2026-12-30T04:38:33.616Z"
+    },
+    {
+      "id": "cmy9na8bx0031d7qw3p8et566",
+      "title": "Surat Pagi #12: Tiga Buku yang Mengubah Cara Saya Memandang Waktu",
+      "slug": "surat-pagi-12-tiga-buku-yang-mengubah-cara-saya-memandang-waktu",
+      "excerpt": "Rekomendasi bacaan akhir pekan tentang kesabaran, ketekunan berkarya, dan seni menikmati proses.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Sering kali pembaca bertanya buku apa yang layak dibaca ulang lebih dari sekali. Minggu ini saya merangkum tiga judul yang selalu kembali saya buka setiap kali merasa langkah terlalu tergesa.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Sering kali pembaca bertanya buku apa yang layak dibaca ulang lebih dari sekali. Minggu ini saya merangkum tiga judul yang selalu kembali saya buka setiap kali merasa langkah terlalu tergesa.",
+      "footnotesJson": [],
+      "kind": "BLOG",
+      "isPopular": false,
+      "readingTime": 4,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-03-08T07:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6sk0002d7qwo6pa9u55",
+      "featuredMediaId": "seed_editorial_3",
+      "ogMediaId": "seed_editorial_3",
+      "metaTitle": "Surat Pagi #12: Tiga Buku yang Mengubah Cara Saya Memandang Waktu",
+      "metaDescription": "Rekomendasi bacaan akhir pekan tentang kesabaran, ketekunan berkarya, dan seni menikmati proses.",
+      "canonicalUrl": null,
+      "ogTitle": "Surat Pagi #12: Tiga Buku yang Mengubah Cara Saya Memandang Waktu",
+      "ogDescription": "Rekomendasi bacaan akhir pekan tentang kesabaran, ketekunan berkarya, dan seni menikmati proses.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.645Z",
+      "updatedAt": "2026-12-30T04:38:33.645Z"
+    },
+    {
+      "id": "cmy9na8cm0035d7qw08k2k9k3",
+      "title": "Surat Pagi #11: Belajar dari Kegagalan yang Jujur",
+      "slug": "surat-pagi-11-belajar-dari-kegagalan-yang-jujur",
+      "excerpt": "Setiap proyek yang tidak berjalan sesuai rencana menyimpan pelajaran berharga jika kita berani mengevaluasinya tanpa mencari kambing hitam.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Tidak semua gagasan yang kita kerjakan sepenuh hati langsung membuahkan hasil. Namun kegagalan yang dievaluasi dengan jujur selalu meninggalkan kompas yang lebih akurat untuk perjalanan berikutnya.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Tidak semua gagasan yang kita kerjakan sepenuh hati langsung membuahkan hasil. Namun kegagalan yang dievaluasi dengan jujur selalu meninggalkan kompas yang lebih akurat untuk perjalanan berikutnya.",
+      "footnotesJson": [],
+      "kind": "BLOG",
+      "isPopular": false,
+      "readingTime": 3,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-03-01T07:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6rm0000d7qwt3r771pc",
+      "featuredMediaId": "seed_editorial_5",
+      "ogMediaId": "seed_editorial_5",
+      "metaTitle": "Surat Pagi #11: Belajar dari Kegagalan yang Jujur",
+      "metaDescription": "Setiap proyek yang tidak berjalan sesuai rencana menyimpan pelajaran berharga jika kita berani mengevaluasinya tanpa mencari kambing hitam.",
+      "canonicalUrl": null,
+      "ogTitle": "Surat Pagi #11: Belajar dari Kegagalan yang Jujur",
+      "ogDescription": "Setiap proyek yang tidak berjalan sesuai rencana menyimpan pelajaran berharga jika kita berani mengevaluasinya tanpa mencari kambing hitam.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.670Z",
+      "updatedAt": "2026-12-30T04:38:33.670Z"
+    },
+    {
+      "id": "cmy9na8dg0039d7qwniwxmh7a",
+      "title": "Surat Pagi #10: Merawat Percakapan yang Sehat di Ruang Digital",
+      "slug": "surat-pagi-10-merawat-percakapan-yang-sehat-di-ruang-digital",
+      "excerpt": "Bagaimana menjaga adab berdiskusi di media sosial agar perbedaan pandangan tetap melahirkan gagasan, bukan permusuhan.",
+      "contentJson": [
+        {
+          "id": "b1",
+          "text": "Perbedaan pendapat adalah hal paling wajar dalam masyarakat demokratis. Yang membuat ruang digital terasa melelahkan bukan perbedaannya, melainkan hilangnya kesediaan untuk mendengarkan dengan hormat.",
+          "type": "paragraph"
+        }
+      ],
+      "contentText": "Perbedaan pendapat adalah hal paling wajar dalam masyarakat demokratis. Yang membuat ruang digital terasa melelahkan bukan perbedaannya, melainkan hilangnya kesediaan untuk mendengarkan dengan hormat.",
+      "footnotesJson": [],
+      "kind": "BLOG",
+      "isPopular": false,
+      "readingTime": 4,
+      "status": "PUBLISHED",
+      "publishedAt": "2026-02-22T07:00:00.000Z",
+      "scheduledAt": null,
+      "authorId": "cmy8fvgc80000d7242angt5gp",
+      "reviewerId": null,
+      "departmentId": "cmy9na6sb0001d7qwylxg0k91",
+      "featuredMediaId": "seed_editorial_2",
+      "ogMediaId": "seed_editorial_2",
+      "metaTitle": "Surat Pagi #10: Merawat Percakapan yang Sehat di Ruang Digital",
+      "metaDescription": "Bagaimana menjaga adab berdiskusi di media sosial agar perbedaan pandangan tetap melahirkan gagasan, bukan permusuhan.",
+      "canonicalUrl": null,
+      "ogTitle": "Surat Pagi #10: Merawat Percakapan yang Sehat di Ruang Digital",
+      "ogDescription": "Bagaimana menjaga adab berdiskusi di media sosial agar perbedaan pandangan tetap melahirkan gagasan, bukan permusuhan.",
+      "structuredDataJson": null,
+      "viewCount": 0,
+      "createdAt": "2026-12-30T04:38:33.700Z",
+      "updatedAt": "2026-12-30T04:38:33.700Z"
+    }
+  ],
+  "articleCategories": [
+    {
+      "articleId": "cmy9na82e001td7qwhjrmme0b",
+      "categoryId": "cmy9na814001jd7qwgeoyxwng"
+    },
+    {
+      "articleId": "cmy9na83m001xd7qww35of0ef",
+      "categoryId": "cmy9na814001jd7qwgeoyxwng"
+    },
+    {
+      "articleId": "cmy9na84e0021d7qw6he6h2st",
+      "categoryId": "cmy9na814001jd7qwgeoyxwng"
+    },
+    {
+      "articleId": "cmy9na8ac002td7qwef1a2txu",
+      "categoryId": "cmy9na814001jd7qwgeoyxwng"
+    },
+    {
+      "articleId": "cmy9na8b4002xd7qwn2gdnyrp",
+      "categoryId": "cmy9na814001jd7qwgeoyxwng"
+    },
+    {
+      "articleId": "cmy9na8bx0031d7qw3p8et566",
+      "categoryId": "cmy9na814001jd7qwgeoyxwng"
+    },
+    {
+      "articleId": "cmy9na85a0025d7qwvgohvyko",
+      "categoryId": "cmy9na819001kd7qwlqrmj7vw"
+    },
+    {
+      "articleId": "cmy9na8650029d7qwcmm24cbv",
+      "categoryId": "cmy9na819001kd7qwlqrmj7vw"
+    },
+    {
+      "articleId": "cmy9na86u002dd7qw6c7od625",
+      "categoryId": "cmy9na819001kd7qwlqrmj7vw"
+    },
+    {
+      "articleId": "cmy9na8dg0039d7qwniwxmh7a",
+      "categoryId": "cmy9na819001kd7qwlqrmj7vw"
+    },
+    {
+      "articleId": "cmy9na87p002hd7qwzkygpdn6",
+      "categoryId": "cmy9na81e001ld7qw8r20ge6s"
+    },
+    {
+      "articleId": "cmy9na88j002ld7qwngz8vmlr",
+      "categoryId": "cmy9na81e001ld7qw8r20ge6s"
+    },
+    {
+      "articleId": "cmy9na89e002pd7qw294aucih",
+      "categoryId": "cmy9na81e001ld7qw8r20ge6s"
+    },
+    {
+      "articleId": "cmy9na8cm0035d7qw08k2k9k3",
+      "categoryId": "cmy9na81e001ld7qw8r20ge6s"
+    }
+  ],
+  "articleTags": [
+    {
+      "articleId": "cmy9na82e001td7qwhjrmme0b",
+      "tagId": "cmy9na81j001md7qwsqw0qnq7"
+    },
+    {
+      "articleId": "cmy9na83m001xd7qww35of0ef",
+      "tagId": "cmy9na81j001md7qwsqw0qnq7"
+    },
+    {
+      "articleId": "cmy9na84e0021d7qw6he6h2st",
+      "tagId": "cmy9na81j001md7qwsqw0qnq7"
+    },
+    {
+      "articleId": "cmy9na8650029d7qwcmm24cbv",
+      "tagId": "cmy9na81j001md7qwsqw0qnq7"
+    },
+    {
+      "articleId": "cmy9na8ac002td7qwef1a2txu",
+      "tagId": "cmy9na81j001md7qwsqw0qnq7"
+    },
+    {
+      "articleId": "cmy9na8cm0035d7qw08k2k9k3",
+      "tagId": "cmy9na81j001md7qwsqw0qnq7"
+    },
+    {
+      "articleId": "cmy9na85a0025d7qwvgohvyko",
+      "tagId": "cmy9na81p001nd7qwtjpwk6iv"
+    },
+    {
+      "articleId": "cmy9na8650029d7qwcmm24cbv",
+      "tagId": "cmy9na81p001nd7qwtjpwk6iv"
+    },
+    {
+      "articleId": "cmy9na86u002dd7qw6c7od625",
+      "tagId": "cmy9na81p001nd7qwtjpwk6iv"
+    },
+    {
+      "articleId": "cmy9na88j002ld7qwngz8vmlr",
+      "tagId": "cmy9na81p001nd7qwtjpwk6iv"
+    },
+    {
+      "articleId": "cmy9na8dg0039d7qwniwxmh7a",
+      "tagId": "cmy9na81p001nd7qwtjpwk6iv"
+    },
+    {
+      "articleId": "cmy9na87p002hd7qwzkygpdn6",
+      "tagId": "cmy9na81s001od7qwlepphhm3"
+    },
+    {
+      "articleId": "cmy9na88j002ld7qwngz8vmlr",
+      "tagId": "cmy9na81s001od7qwlepphhm3"
+    },
+    {
+      "articleId": "cmy9na89e002pd7qw294aucih",
+      "tagId": "cmy9na81s001od7qwlepphhm3"
+    },
+    {
+      "articleId": "cmy9na8cm0035d7qw08k2k9k3",
+      "tagId": "cmy9na81s001od7qwlepphhm3"
+    },
+    {
+      "articleId": "cmy9na83m001xd7qww35of0ef",
+      "tagId": "cmy9na81x001pd7qwm2mzqyna"
+    },
+    {
+      "articleId": "cmy9na85a0025d7qwvgohvyko",
+      "tagId": "cmy9na81x001pd7qwm2mzqyna"
+    },
+    {
+      "articleId": "cmy9na89e002pd7qw294aucih",
+      "tagId": "cmy9na81x001pd7qwm2mzqyna"
+    },
+    {
+      "articleId": "cmy9na8b4002xd7qwn2gdnyrp",
+      "tagId": "cmy9na81x001pd7qwm2mzqyna"
+    },
+    {
+      "articleId": "cmy9na82e001td7qwhjrmme0b",
+      "tagId": "cmy9na821001qd7qwcgblbwjd"
+    },
+    {
+      "articleId": "cmy9na84e0021d7qw6he6h2st",
+      "tagId": "cmy9na821001qd7qwcgblbwjd"
+    },
+    {
+      "articleId": "cmy9na89e002pd7qw294aucih",
+      "tagId": "cmy9na821001qd7qwcgblbwjd"
+    },
+    {
+      "articleId": "cmy9na8ac002td7qwef1a2txu",
+      "tagId": "cmy9na821001qd7qwcgblbwjd"
+    },
+    {
+      "articleId": "cmy9na8b4002xd7qwn2gdnyrp",
+      "tagId": "cmy9na821001qd7qwcgblbwjd"
+    },
+    {
+      "articleId": "cmy9na8bx0031d7qw3p8et566",
+      "tagId": "cmy9na821001qd7qwcgblbwjd"
+    },
+    {
+      "articleId": "cmy9na85a0025d7qwvgohvyko",
+      "tagId": "cmy9na825001rd7qwd7ffw7pd"
+    },
+    {
+      "articleId": "cmy9na86u002dd7qw6c7od625",
+      "tagId": "cmy9na825001rd7qwd7ffw7pd"
+    },
+    {
+      "articleId": "cmy9na87p002hd7qwzkygpdn6",
+      "tagId": "cmy9na825001rd7qwd7ffw7pd"
+    },
+    {
+      "articleId": "cmy9na88j002ld7qwngz8vmlr",
+      "tagId": "cmy9na825001rd7qwd7ffw7pd"
+    },
+    {
+      "articleId": "cmy9na8dg0039d7qwniwxmh7a",
+      "tagId": "cmy9na825001rd7qwd7ffw7pd"
+    }
+  ],
   "articleRevisions": [],
-  "mediaUsages": [],
-  "works": [],
-  "lifeTimelines": [],
-  "principleItems": [],
-  "siteConfigs": []
+  "mediaUsages": [
+    {
+      "id": "cmy9na83d001vd7qwvmksp0wr",
+      "mediaId": "seed_editorial_5",
+      "contentId": "cmy9na82e001td7qwhjrmme0b",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.338Z"
+    },
+    {
+      "id": "cmy9na848001zd7qwhjnpzfhx",
+      "mediaId": "seed_editorial_1",
+      "contentId": "cmy9na83m001xd7qww35of0ef",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.368Z"
+    },
+    {
+      "id": "cmy9na8540023d7qwyrf4yzh3",
+      "mediaId": "seed_editorial_6",
+      "contentId": "cmy9na84e0021d7qw6he6h2st",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.400Z"
+    },
+    {
+      "id": "cmy9na85y0027d7qws11i7sd5",
+      "mediaId": "seed_editorial_4",
+      "contentId": "cmy9na85a0025d7qwvgohvyko",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.430Z"
+    },
+    {
+      "id": "cmy9na86p002bd7qwar8walfu",
+      "mediaId": "seed_editorial_1",
+      "contentId": "cmy9na8650029d7qwcmm24cbv",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.457Z"
+    },
+    {
+      "id": "cmy9na87k002fd7qwbtcivnax",
+      "mediaId": "seed_editorial_3",
+      "contentId": "cmy9na86u002dd7qw6c7od625",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.488Z"
+    },
+    {
+      "id": "cmy9na88c002jd7qwmgha5t6n",
+      "mediaId": "seed_editorial_2",
+      "contentId": "cmy9na87p002hd7qwzkygpdn6",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.516Z"
+    },
+    {
+      "id": "cmy9na898002nd7qwkxxnms4n",
+      "mediaId": "seed_editorial_2",
+      "contentId": "cmy9na88j002ld7qwngz8vmlr",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.548Z"
+    },
+    {
+      "id": "cmy9na8a6002rd7qwk033exxb",
+      "mediaId": "seed_editorial_6",
+      "contentId": "cmy9na89e002pd7qw294aucih",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.582Z"
+    },
+    {
+      "id": "cmy9na8ay002vd7qwopirwa80",
+      "mediaId": "seed_editorial_1",
+      "contentId": "cmy9na8ac002td7qwef1a2txu",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.610Z"
+    },
+    {
+      "id": "cmy9na8bs002zd7qwwx99ff1w",
+      "mediaId": "seed_editorial_4",
+      "contentId": "cmy9na8b4002xd7qwn2gdnyrp",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.640Z"
+    },
+    {
+      "id": "cmy9na8cf0033d7qwd2gsr8eq",
+      "mediaId": "seed_editorial_3",
+      "contentId": "cmy9na8bx0031d7qw3p8et566",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.663Z"
+    },
+    {
+      "id": "cmy9na8d80037d7qwwf9lg2g3",
+      "mediaId": "seed_editorial_5",
+      "contentId": "cmy9na8cm0035d7qw08k2k9k3",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.692Z"
+    },
+    {
+      "id": "cmy9na8e8003bd7qw3cdc2xj8",
+      "mediaId": "seed_editorial_2",
+      "contentId": "cmy9na8dg0039d7qwniwxmh7a",
+      "contentType": "ARTICLE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.728Z"
+    },
+    {
+      "id": "cmy9na8ep003fd7qwsakswmau",
+      "mediaId": "seed_editorial_3",
+      "contentId": "cmy9na8ei003dd7qw6f8r6pj3",
+      "contentType": "WORK",
+      "usageType": "COVER",
+      "createdAt": "2026-12-30T04:38:33.745Z"
+    },
+    {
+      "id": "cmy9na8f3003jd7qwk426yvaw",
+      "mediaId": "seed_editorial_1",
+      "contentId": "cmy9na8ev003hd7qw8y4dht9u",
+      "contentType": "WORK",
+      "usageType": "COVER",
+      "createdAt": "2026-12-30T04:38:33.759Z"
+    },
+    {
+      "id": "cmy9na8ff003nd7qw9xcp38jt",
+      "mediaId": "seed_editorial_4",
+      "contentId": "cmy9na8f7003ld7qwt813meri",
+      "contentType": "WORK",
+      "usageType": "COVER",
+      "createdAt": "2026-12-30T04:38:33.771Z"
+    },
+    {
+      "id": "cmy9na8fr003rd7qwxu6slllb",
+      "mediaId": "seed_editorial_6",
+      "contentId": "cmy9na8fk003pd7qwpj3j9oze",
+      "contentType": "WORK",
+      "usageType": "COVER",
+      "createdAt": "2026-12-30T04:38:33.784Z"
+    },
+    {
+      "id": "cmy9na8ga003vd7qwr4rklp6c",
+      "mediaId": "seed_editorial_4",
+      "contentId": "cmy9na8g3003td7qwpcx33m8h",
+      "contentType": "TIMELINE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.802Z"
+    },
+    {
+      "id": "cmy9na8gr003zd7qwgbn3k2ku",
+      "mediaId": "seed_editorial_1",
+      "contentId": "cmy9na8gh003xd7qwrzmnhk1r",
+      "contentType": "TIMELINE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.819Z"
+    },
+    {
+      "id": "cmy9na8h30043d7qw7x4m4l6r",
+      "mediaId": "seed_editorial_2",
+      "contentId": "cmy9na8gy0041d7qw0p1ygflz",
+      "contentType": "TIMELINE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.831Z"
+    },
+    {
+      "id": "cmy9na8hh0047d7qw80956nrb",
+      "mediaId": "seed_editorial_6",
+      "contentId": "cmy9na8hc0045d7qwl0yptkj9",
+      "contentType": "TIMELINE",
+      "usageType": "FEATURED_IMAGE",
+      "createdAt": "2026-12-30T04:38:33.845Z"
+    }
+  ],
+  "works": [
+    {
+      "id": "cmy9na8ei003dd7qw6f8r6pj3",
+      "title": "Menjaga Api Jurnalisme Daerah",
+      "slug": "menjaga-api-jurnalisme-daerah",
+      "year": "2024",
+      "category": "BUKU",
+      "summary": "Refleksi mendalam tiga dekade memimpin ruang redaksi di Jawa Tengah: bagaimana pers lokal bertahan menjaga integritas, merawat kepercayaan publik, dan beradaptasi di tengah disrupsi digital.",
+      "ratingLabel": "4.8 di Google Books",
+      "externalUrl": "https://books.google.com",
+      "isPrimary": true,
+      "sortOrder": 1,
+      "status": "PUBLISHED",
+      "coverMediaId": "seed_editorial_3",
+      "createdAt": "2026-12-30T04:38:33.738Z",
+      "updatedAt": "2026-12-30T04:38:33.738Z"
+    },
+    {
+      "id": "cmy9na8ev003hd7qw8y4dht9u",
+      "title": "Catatan Kejernihan di Ruang Publik",
+      "slug": "catatan-kejernihan-di-ruang-publik",
+      "year": "2022",
+      "category": "ESAI & BUKU",
+      "summary": "Kumpulan 40 esai pilihan tentang kepemimpinan yang mendengar, komunikasi krisis, dan etika berdialog di tengah riuhnya arus informasi modern.",
+      "ratingLabel": "4.9 di Google Books",
+      "externalUrl": "https://books.google.com",
+      "isPrimary": false,
+      "sortOrder": 2,
+      "status": "PUBLISHED",
+      "coverMediaId": "seed_editorial_1",
+      "createdAt": "2026-12-30T04:38:33.751Z",
+      "updatedAt": "2026-12-30T04:38:33.751Z"
+    },
+    {
+      "id": "cmy9na8f7003ld7qwt813meri",
+      "title": "Semarang dalam Ingatan dan Kata",
+      "slug": "semarang-dalam-ingatan-dan-kata",
+      "year": "2019",
+      "category": "MONOGRAF",
+      "summary": "Potret sosial, budaya, dan perubahan wajah Kota Semarang dari sudut pandang jurnalis yang tumbuh bersama denyut kota pesisir utara Jawa.",
+      "ratingLabel": "4.7 di Google Books",
+      "externalUrl": "https://books.google.com",
+      "isPrimary": false,
+      "sortOrder": 3,
+      "status": "PUBLISHED",
+      "coverMediaId": "seed_editorial_4",
+      "createdAt": "2026-12-30T04:38:33.764Z",
+      "updatedAt": "2026-12-30T04:38:33.764Z"
+    },
+    {
+      "id": "cmy9na8fk003pd7qwpj3j9oze",
+      "title": "Kebaikan yang Bekerja dalam Sunyi",
+      "slug": "kebaikan-yang-bekerja-dalam-sunyi",
+      "year": "2016",
+      "category": "BUKU",
+      "summary": "Kisah-kisah inspiratif warga biasa, guru, dan pegiat literasi yang menggerakkan perubahan nyata dari akar rumput tanpa mencari sorotan.",
+      "ratingLabel": "4.8 di Google Books",
+      "externalUrl": "https://books.google.com",
+      "isPrimary": false,
+      "sortOrder": 4,
+      "status": "PUBLISHED",
+      "coverMediaId": "seed_editorial_6",
+      "createdAt": "2026-12-30T04:38:33.776Z",
+      "updatedAt": "2026-12-30T04:38:33.776Z"
+    }
+  ],
+  "lifeTimelines": [
+    {
+      "id": "cmy9na8g3003td7qwpcx33m8h",
+      "year": "1965",
+      "label": "Akar & Masa Muda di Jawa Tengah",
+      "description": "Tumbuh dalam lingkungan yang menanamkan kecintaan pada buku, surat kabar pagi, dan tradisi berdiskusi secara terbuka bersama keluarga dan warga sekitar.",
+      "sortOrder": 1,
+      "mediaId": "seed_editorial_4",
+      "createdAt": "2026-12-30T04:38:33.796Z",
+      "updatedAt": "2026-12-30T04:38:33.796Z"
+    },
+    {
+      "id": "cmy9na8gh003xd7qwrzmnhk1r",
+      "year": "1990",
+      "label": "Memulai Perjalanan di Ruang Redaksi",
+      "description": "Meniti karier sebagai reporter lapangan hingga redaktur, belajar langsung arti verifikasi fakta, empati kepada narasumber, dan ketekunan menulis setiap hari.",
+      "sortOrder": 2,
+      "mediaId": "seed_editorial_1",
+      "createdAt": "2026-12-30T04:38:33.810Z",
+      "updatedAt": "2026-12-30T04:38:33.810Z"
+    },
+    {
+      "id": "cmy9na8gy0041d7qw0p1ygflz",
+      "year": "2010",
+      "label": "Pemimpin Redaksi & Penerbitan Buku",
+      "description": "Dipercaya memimpin transformasi redaksi media di Jawa Tengah sekaligus mulai membukukan esai-esai pilihan tentang jurnalisme, kepemimpinan, dan kemanusiaan.",
+      "sortOrder": 3,
+      "mediaId": "seed_editorial_2",
+      "createdAt": "2026-12-30T04:38:33.827Z",
+      "updatedAt": "2026-12-30T04:38:33.827Z"
+    },
+    {
+      "id": "cmy9na8hc0045d7qwl0yptkj9",
+      "year": "2026",
+      "label": "Konsultan Media, Penulis & Mentor",
+      "description": "Aktif mendampingi institusi dalam strategi komunikasi publik, mengisi forum literasi, serta berbagi gagasan jernih melalui tulisan dan buletin berkala.",
+      "sortOrder": 4,
+      "mediaId": "seed_editorial_6",
+      "createdAt": "2026-12-30T04:38:33.841Z",
+      "updatedAt": "2026-12-30T04:38:33.841Z"
+    }
+  ],
+  "principleItems": [
+    {
+      "id": "cmy9na8hr0048d7qwtcjolq89",
+      "title": "Kejernihan Sebelum Kecepatan",
+      "summary": "Di tengah dunia yang selalu menuntut reaksi instan, memilih berhenti sejenak untuk memeriksa fakta dan menenangkan pikiran adalah bentuk tanggung jawab paling tinggi.",
+      "showOnAbout": true,
+      "sortOrder": 1,
+      "createdAt": "2026-12-30T04:38:33.855Z",
+      "updatedAt": "2026-12-30T04:38:33.855Z"
+    },
+    {
+      "id": "cmy9na8hr0049d7qw0byo70jb",
+      "title": "Menulis untuk Merawat Kemanusiaan",
+      "summary": "Setiap kalimat yang dipublikasikan membawa dampak. Tulisan yang baik tidak sekadar memamerkan kecerdasan, tetapi menghadirkan terang, empati, dan ruang dialog yang adil.",
+      "showOnAbout": true,
+      "sortOrder": 2,
+      "createdAt": "2026-12-30T04:38:33.855Z",
+      "updatedAt": "2026-12-30T04:38:33.855Z"
+    },
+    {
+      "id": "cmy9na8hr004ad7qw3owo35os",
+      "title": "Kepemimpinan yang Mendengar",
+      "summary": "Kewibawaan sejati tidak dibangun dari jarak kekuasaan, melainkan dari kesediaan mendengar dengan tulus, menjaga integritas, dan memberi ruang tumbuh bagi generasi penerus.",
+      "showOnAbout": true,
+      "sortOrder": 3,
+      "createdAt": "2026-12-30T04:38:33.855Z",
+      "updatedAt": "2026-12-30T04:38:33.855Z"
+    },
+    {
+      "id": "cmy9na8hr004bd7qwpv9goyhl",
+      "title": "Kebaikan yang Konsisten dalam Sunyi",
+      "summary": "Perubahan yang bertahan lama jarang lahir dari sensasi sesaat. Ia tumbuh dari disiplin kecil yang diulang setiap hari dengan ketulusan, bahkan ketika tidak ada sorotan kamera.",
+      "showOnAbout": false,
+      "sortOrder": 4,
+      "createdAt": "2026-12-30T04:38:33.855Z",
+      "updatedAt": "2026-12-30T04:38:33.855Z"
+    }
+  ],
+  "siteConfigs": [
+    {
+      "id": "cmy9na8hx004dd7qw87bda3jb",
+      "key": "site_content_v1",
+      "valueJson": {
+        "heroBio": "Penulis, jurnalis, dan konsultan media di Jawa Tengah. Merawat gagasan, prinsip hidup, dan karya editorial untuk ruang publik yang jernih.",
+        "socialX": "https://x.com/goenawanpermadi",
+        "heroMotto": "MENJAGA KEJERNIHAN / 2026",
+        "heroTitle": "Goenawan Permadi",
+        "ratingLabel": "4.8 di Google Books",
+        "aboutCtaQuote": "MENULIS ADALAH MERAWAT INGATAN",
+        "socialYoutube": "https://youtube.com/@goenawanpermadi",
+        "homeAboutQuote": "KEJERNIHAN ADALAH KEBERANIAN",
+        "quickLink1Href": "/articles",
+        "quickLink2Href": "/admin",
+        "socialFacebook": "https://facebook.com/goenawanpermadi",
+        "socialLinkedin": "https://linkedin.com/in/goenawanpermadi",
+        "quickLink1Label": "Arsip Artikel",
+        "quickLink2Label": "Panel CMS",
+        "socialInstagram": "https://instagram.com/goenawanpermadi",
+        "statCopiesLabel": "EKSEMPLAR TERJUAL",
+        "statCopiesValue": "20k",
+        "aboutCtaSubtitle": "JADILAH YANG TERBAIK MULAI DARI HARI INI",
+        "homeAboutSubtitle": "BACA LEBIH LANJUT KISAH PERJALANAN DAN GAGASAN SAYA",
+        "principleCtaQuote": "BERBUAT BAIK TANPA PERLU RIUH",
+        "statProjectsLabel": "PROYEK KREATIF",
+        "statProjectsValue": "85+",
+        "principleCtaSubtitle": "PRINSIP HIDUP UNTUK RUANG PUBLIK YANG JERNIH"
+      },
+      "updatedById": "cmy8fvgc80000d7242angt5gp",
+      "updatedAt": "2026-12-30T04:38:33.861Z"
+    }
+  ]
 }

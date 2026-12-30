@@ -30,6 +30,14 @@ const VARIANT_WIDTHS: Record<string, number> = {
   XLARGE: 1920,
 };
 
+function resolveStaticSeedImage(mediaId: string): string | null {
+  if (mediaId.startsWith("seed_editorial_")) {
+    const num = mediaId.replace("seed_editorial_", "");
+    return `/images/editorial/editorial-${num}.webp`;
+  }
+  return null;
+}
+
 export default function ResponsiveMedia({
   mediaId,
   version,
@@ -49,6 +57,23 @@ export default function ResponsiveMedia({
       <img
         src="/images/image-not-found.svg"
         alt={alt || "Gambar tidak ditemukan"}
+        className={className}
+      />
+    );
+  }
+
+  const staticSeedSrc = resolveStaticSeedImage(mediaId);
+  if (staticSeedSrc) {
+    return (
+      <img
+        src={staticSeedSrc}
+        alt={alt}
+        width={width ?? undefined}
+        height={height ?? undefined}
+        loading={priority ? "eager" : "lazy"}
+        fetchPriority={priority ? "high" : "auto"}
+        decoding="async"
+        onError={() => setFailed(true)}
         className={className}
       />
     );

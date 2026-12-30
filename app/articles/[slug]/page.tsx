@@ -45,7 +45,9 @@ export async function generateMetadata({
   const description = article.metaDescription || article.excerpt || BRAND.description;
   const ogMedia = article.ogMedia || article.featuredMedia;
   const ogImageUrl = ogMedia
-    ? `${SITE_URL}/media/${ogMedia.id}/v${ogMedia.version}/large.webp`
+    ? ogMedia.id.startsWith("seed_editorial_")
+      ? `${SITE_URL}/images/editorial/editorial-${ogMedia.id.replace("seed_editorial_", "")}.webp`
+      : `${SITE_URL}/media/${ogMedia.id}/v${ogMedia.version}/large.webp`
     : BRAND.articleFallbackImage;
   const canonicalUrl = article.canonicalUrl || `${SITE_URL}/articles/${article.slug}`;
 
@@ -158,7 +160,9 @@ export default async function ArticleDetailPage({
     savedFootnotes.length > 0 ? savedFootnotes : footnotes;
 
   const articleImageUrl = article.featuredMedia
-    ? `${SITE_URL}/media/${article.featuredMedia.id}/v${article.featuredMedia.version}/large.webp`
+    ? article.featuredMedia.id.startsWith("seed_editorial_")
+      ? `${SITE_URL}/images/editorial/editorial-${article.featuredMedia.id.replace("seed_editorial_", "")}.webp`
+      : `${SITE_URL}/media/${article.featuredMedia.id}/v${article.featuredMedia.version}/large.webp`
     : BRAND.articleFallbackImage;
   const isBlog = article.kind === "BLOG";
 

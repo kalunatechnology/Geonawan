@@ -421,6 +421,20 @@ export function buildMediaPublicUrls(asset: {
   mimeType: string;
   variants: Array<{ variantName: string; format: string; width: number; height: number }>;
 }) {
+  if (asset.id.startsWith("seed_editorial_")) {
+    const num = asset.id.replace("seed_editorial_", "");
+    const staticUrl = `/images/editorial/editorial-${num}.webp`;
+    return {
+      original: staticUrl,
+      variants: {
+        thumbnail: staticUrl,
+        small: staticUrl,
+        medium: staticUrl,
+        large: staticUrl,
+      } as Record<string, string>,
+    };
+  }
+
   const storage = getMediaStorageService();
 
   if (asset.visibility === "PRIVATE") {
