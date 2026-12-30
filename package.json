@@ -11,6 +11,8 @@
     "prisma:migrate": "prisma migrate dev",
     "prisma:push": "prisma db push",
     "prisma:seed": "tsx prisma/seed.ts",
+    "db:export": "tsx prisma/export-data.ts",
+    "db:import": "tsx prisma/import-data.ts",
     "worker:media": "tsx workers/media-worker.ts",
     "worker:reconcile": "tsx workers/reconcile-worker.ts"
   },

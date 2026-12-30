@@ -1,0 +1,32 @@
+{
+  "exportedAt": "2026-12-30T03:46:11.697Z",
+  "departments": [],
+  "users": [
+    {
+      "id": "cmy8fvgc80000d7242angt5gp",
+      "email": "admin@goenawanermadi.com",
+      "name": "Goenawan Permadi",
+      "jobTitle": null,
+      "departmentId": null,
+      "passwordHash": "$2b$12$HYDVYNeXPg5Hv.YMdjJPF.4cw5daRlosAYvsKqRpvBiT168b/Jso.",
+      "role": "ADMIN",
+      "isActive": true,
+      "createdAt": "2026-12-29T08:23:20.696Z",
+      "updatedAt": "2026-12-29T08:23:20.696Z"
+    }
+  ],
+  "categories": [],
+  "tags": [],
+  "mediaAssets": [],
+  "mediaVariants": [],
+  "mediaMetadata": [],
+  "articles": [],
+  "articleCategories": [],
+  "articleTags": [],
+  "articleRevisions": [],
+  "mediaUsages": [],
+  "works": [],
+  "lifeTimelines": [],
+  "principleItems": [],
+  "siteConfigs": []
+}
