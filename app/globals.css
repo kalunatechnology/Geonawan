@@ -18,6 +18,10 @@
   --text-light: #f7f7f7;
   --border-dark: #171717;
   --border-muted: #aaaaaa;
+  --ease-snappy: cubic-bezier(0.22, 1, 0.36, 1);
+  --dur-micro: 240ms;
+  --dur-button: 280ms;
+  --header-scroll-offset: 0px;
 }
 
 html {
@@ -321,6 +325,53 @@ h4 {
 
 .mm-backdrop-in {
   animation: mmBackdropIn 260ms ease-out both;
+}
+
+/* Fullscreen Navigation Drawer Clip-Path Wipe (SiteNavbar) */
+.drawer-clip {
+  clip-path: inset(0 0 100% 0);
+  opacity: 0;
+  visibility: hidden;
+  transition:
+    clip-path 480ms var(--ease-snappy),
+    opacity 320ms var(--ease-snappy),
+    visibility 0s linear 480ms;
+}
+
+.drawer-clip[data-open="true"] {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  visibility: visible;
+  transition:
+    clip-path 520ms var(--ease-snappy),
+    opacity 280ms var(--ease-snappy),
+    visibility 0s linear 0s;
+}
+
+.drawer-clip [data-stagger] {
+  opacity: 0;
+  transform: translateY(16px);
+  transition:
+    opacity 380ms var(--ease-snappy),
+    transform 420ms var(--ease-snappy);
+  transition-delay: 0ms;
+}
+
+.drawer-clip[data-open="true"] [data-stagger] {
+  opacity: 1;
+  transform: translateY(0);
+  transition-delay: calc(120ms + var(--stagger-index, 0) * 45ms);
+}
+
+.nav-link-shift {
+  display: inline-block;
+  transition:
+    transform 260ms var(--ease-snappy),
+    color 220ms ease;
+}
+
+.nav-link-shift:hover {
+  transform: translateX(8px);
 }
 
 /* Subtle enterprise micro-interactions (respects prefers-reduced-motion) */

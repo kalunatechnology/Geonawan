@@ -154,7 +154,7 @@ export default function SiteNavbar({ variant = "white" }: SiteNavbarProps) {
         data-open={open}
         aria-hidden={!open}
         className={`drawer-clip fixed inset-0 z-50 flex flex-col justify-between bg-[#0D0D0D] p-8 text-[#F7F7F7] sm:p-12 ${
-          open ? "pointer-events-auto" : "pointer-events-none"
+          open ? "pointer-events-auto visible opacity-100" : "pointer-events-none invisible opacity-0"
         }`}
       >
         <div className="mx-auto flex w-full max-w-[1760px] flex-1 flex-col justify-between lg:px-6">
