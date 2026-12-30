@@ -3,16 +3,20 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getSiteContentConfig } from "@/lib/cms/site-config";
+import { buildPageMetadata } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 import SiteNavbar from "@/components/layout/SiteNavbar";
 import NewsletterBand from "@/components/layout/NewsletterBand";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ResponsiveMedia from "@/components/media/ResponsiveMedia";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Tentang Goenawan",
   description:
-    "Profil, prinsip, dan perjalanan hidup Goenawan Permadi.",
-};
+    "Profil lengkap, latar belakang jurnalisme, dan lini masa perjalanan hidup Goenawan Permadi dalam merawat gagasan publik.",
+  path: "/about",
+});
 
 export const dynamic = "force-dynamic";
 
@@ -36,6 +40,17 @@ export default async function AboutPage() {
 
   return (
     <div className="min-h-screen bg-white text-[#0D0D0D]">
+      <SectionPageJsonLd
+        id="about-page-schema"
+        path="/about"
+        title="Tentang Goenawan"
+        description="Profil lengkap, latar belakang jurnalisme, dan lini masa perjalanan hidup Goenawan Permadi dalam merawat gagasan publik."
+        pageType="AboutPage"
+        breadcrumbs={[
+          { name: "Beranda", href: "/" },
+          { name: "Tentang Goenawan", href: "/about" },
+        ]}
+      />
       <SiteNavbar variant="white" />
 
       {/* SECTION 1: KOLASE 3 FOTO + "Tentang Goenawan" (proporsi persis about.svg) */}
@@ -206,7 +221,7 @@ export default async function AboutPage() {
           ) : (
             <div className="mt-14 divide-y divide-white/20">
               {timelineItems.map((item) => (
-                <div
+                <ScrollReveal
                   key={item.id}
                   className="grid grid-cols-1 items-center gap-10 py-14 lg:grid-cols-12"
                 >
@@ -225,7 +240,7 @@ export default async function AboutPage() {
                   </div>
 
                   <div className="lg:col-span-7 lg:flex lg:justify-end">
-                    <div className="aspect-[700/400] w-full max-w-[700px] overflow-hidden bg-[#D9D9D9]">
+                    <div className="mm-img-wrap aspect-[700/400] w-full max-w-[700px] bg-[#D9D9D9]">
                       {item.media ? (
                         <ResponsiveMedia
                           mediaId={item.media.id}
@@ -247,7 +262,7 @@ export default async function AboutPage() {
                       )}
                     </div>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           )}

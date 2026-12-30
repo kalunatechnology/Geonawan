@@ -2,15 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { BRAND } from "@/lib/seo/brand";
+import { buildPageMetadata } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 import SiteNavbar from "@/components/layout/SiteNavbar";
 import NewsletterBand from "@/components/layout/NewsletterBand";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ResponsiveMedia from "@/components/media/ResponsiveMedia";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Artikel",
-  description: "Kumpulan artikel dan arsip tulisan Goenawan Permadi.",
-};
+  description:
+    "Arsip lengkap artikel, esai refleksi, dan pemikiran media Goenawan Permadi yang dikelompokkan rapi berdasarkan kategori.",
+  path: "/articles",
+  image: BRAND.articleFallbackImage,
+});
 
 export const dynamic = "force-dynamic";
 
@@ -90,6 +96,17 @@ export default async function ArticlesIndexPage({
 
   return (
     <div className="min-h-screen bg-white text-[#0D0D0D]">
+      <SectionPageJsonLd
+        id="articles-page-schema"
+        path="/articles"
+        title="Artikel"
+        description="Arsip lengkap artikel, esai refleksi, dan pemikiran media Goenawan Permadi yang dikelompokkan rapi berdasarkan kategori."
+        pageType="CollectionPage"
+        breadcrumbs={[
+          { name: "Beranda", href: "/" },
+          { name: "Artikel", href: "/articles" },
+        ]}
+      />
       <SiteNavbar variant="white" />
 
       {/* BLOK KATEGORI DINAMIS DARI CMS */}

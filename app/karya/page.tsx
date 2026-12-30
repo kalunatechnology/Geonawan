@@ -3,17 +3,22 @@ import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getSiteContentConfig } from "@/lib/cms/site-config";
+import { SITE_URL } from "@/lib/seo/brand";
+import { buildPageMetadata, PERSON_ID } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 import SiteNavbar from "@/components/layout/SiteNavbar";
 import NewsletterBand from "@/components/layout/NewsletterBand";
 import FloatingCollageCta from "@/components/layout/FloatingCollageCta";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ResponsiveMedia from "@/components/media/ResponsiveMedia";
+import { AnimatedCounter, ScrollReveal } from "@/components/motion/ScrollReveal";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Karya Utama",
   description:
-    "Karya utama, buku, dan proyek kreatif Goenawan Permadi.",
-};
+    "Koleksi buku, monograf, dan proyek kreatif pilihan Goenawan Permadi yang telah menjangkau ribuan pembaca di Indonesia.",
+  path: "/karya",
+});
 
 export const dynamic = "force-dynamic";
 
@@ -33,8 +38,44 @@ export default async function KaryaPage() {
 
   const primaryWork = works.find((w) => w.isPrimary) ?? works[0] ?? null;
 
+  const worksItemListNode =
+    works.length > 0
+      ? [
+          {
+            "@type": "ItemList",
+            "@id": `${SITE_URL}/karya#works-list`,
+            name: "Daftar Karya & Buku Goenawan Permadi",
+            numberOfItems: works.length,
+            itemListElement: works.map((w, idx) => ({
+              "@type": "ListItem",
+              position: idx + 1,
+              item: {
+                "@type": "CreativeWork",
+                name: w.title,
+                datePublished: w.year,
+                description: w.summary || undefined,
+                author: { "@id": PERSON_ID },
+                url: w.externalUrl || `${SITE_URL}/karya`,
+              },
+            })),
+          },
+        ]
+      : [];
+
   return (
     <div className="min-h-screen bg-white text-[#0D0D0D]">
+      <SectionPageJsonLd
+        id="karya-page-schema"
+        path="/karya"
+        title="Karya Utama"
+        description="Koleksi buku, monograf, dan proyek kreatif pilihan Goenawan Permadi yang telah menjangkau ribuan pembaca di Indonesia."
+        pageType="CollectionPage"
+        breadcrumbs={[
+          { name: "Beranda", href: "/" },
+          { name: "Karya Utama", href: "/karya" },
+        ]}
+        extraNodes={worksItemListNode}
+      />
       <SiteNavbar variant="white" />
 
       {/* SECTION 1: HERO PUTIH */}
@@ -70,17 +111,19 @@ export default async function KaryaPage() {
 
             <div className="mt-8 flex flex-wrap items-center gap-10">
               <div className="flex items-center gap-3">
-                <span className="text-3xl font-bold tracking-tight text-[#0D0D0D] sm:text-4xl">
-                  {siteCfg.statCopiesValue}
-                </span>
+                <AnimatedCounter
+                  value={siteCfg.statCopiesValue}
+                  className="text-3xl font-bold tracking-tight text-[#0D0D0D] sm:text-4xl"
+                />
                 <span className="max-w-[96px] text-[11px] leading-tight font-medium tracking-[0.06em] text-[#565656] uppercase">
                   {siteCfg.statCopiesLabel}
                 </span>
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-3xl font-bold tracking-tight text-[#0D0D0D] sm:text-4xl">
-                  {siteCfg.statProjectsValue}
-                </span>
+                <AnimatedCounter
+                  value={siteCfg.statProjectsValue}
+                  className="text-3xl font-bold tracking-tight text-[#0D0D0D] sm:text-4xl"
+                />
                 <span className="max-w-[96px] text-[11px] leading-tight font-medium tracking-[0.06em] text-[#565656] uppercase">
                   {siteCfg.statProjectsLabel}
                 </span>
@@ -132,12 +175,12 @@ export default async function KaryaPage() {
           ) : (
             <div className="mt-14 divide-y divide-white/15">
               {works.map((work) => (
-                <div
+                <ScrollReveal
                   key={work.id}
                   className="grid grid-cols-1 items-center gap-12 py-16 first:pt-0 lg:grid-cols-12"
                 >
                   <div className="lg:col-span-5">
-                    <div className="aspect-[633/656] w-full max-w-[540px] overflow-hidden bg-[#D9D9D9]">
+                    <div className="mm-img-wrap aspect-[633/656] w-full max-w-[540px] bg-[#D9D9D9]">
                       {work.coverMedia ? (
                         <ResponsiveMedia
                           mediaId={work.coverMedia.id}
@@ -206,7 +249,7 @@ export default async function KaryaPage() {
                       )}
                     </div>
                   </div>
-                </div>
+                </ScrollReveal>
               ))}
             </div>
           )}

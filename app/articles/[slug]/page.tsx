@@ -5,10 +5,14 @@ import ReactMarkdown from "react-markdown";
 import remarkGfm from "remark-gfm";
 import { prisma } from "@/lib/prisma";
 import type { ContentBlock } from "@/lib/cms/blocks";
+import { BRAND, SITE_URL } from "@/lib/seo/brand";
+import { ORG_ID, PERSON_ID } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 import SiteNavbar from "@/components/layout/SiteNavbar";
 import NewsletterBand from "@/components/layout/NewsletterBand";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ResponsiveMedia from "@/components/media/ResponsiveMedia";
+import { ReadingProgressBar } from "@/components/motion/ScrollReveal";
 
 export const dynamic = "force-dynamic";
 
@@ -38,23 +42,38 @@ export async function generateMetadata({
   }
 
   const title = article.metaTitle || article.title;
-  const description = article.metaDescription || article.excerpt || "";
+  const description = article.metaDescription || article.excerpt || BRAND.description;
   const ogMedia = article.ogMedia || article.featuredMedia;
   const ogImageUrl = ogMedia
-    ? `/media/${ogMedia.id}/v${ogMedia.version}/large.webp`
-    : undefined;
+    ? `${SITE_URL}/media/${ogMedia.id}/v${ogMedia.version}/large.webp`
+    : BRAND.articleFallbackImage;
+  const canonicalUrl = article.canonicalUrl || `${SITE_URL}/articles/${article.slug}`;
 
   return {
     title,
     description,
-    ...(article.canonicalUrl
-      ? { alternates: { canonical: article.canonicalUrl } }
-      : {}),
+    alternates: { canonical: canonicalUrl },
     openGraph: {
       title: article.ogTitle || title,
       description: article.ogDescription || description,
       type: "article",
-      ...(ogImageUrl ? { images: [{ url: ogImageUrl }] } : {}),
+      locale: BRAND.locale,
+      url: canonicalUrl,
+      siteName: BRAND.name,
+      images: [
+        {
+          url: ogImageUrl,
+          width: 1200,
+          height: 630,
+          alt: title,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: article.ogTitle || title,
+      description: article.ogDescription || description,
+      images: [ogImageUrl],
     },
   };
 }
@@ -138,17 +157,41 @@ export default async function ArticleDetailPage({
   const sidebarNotes =
     savedFootnotes.length > 0 ? savedFootnotes : footnotes;
 
+  const articleImageUrl = article.featuredMedia
+    ? `${SITE_URL}/media/${article.featuredMedia.id}/v${article.featuredMedia.version}/large.webp`
+    : BRAND.articleFallbackImage;
+  const isBlog = article.kind === "BLOG";
+
   return (
     <div className="min-h-screen bg-[#F5F5F5] text-[#355143]">
-      {article.structuredDataJson && (
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{
-            __html: JSON.stringify(article.structuredDataJson),
-          }}
-        />
-      )}
+      <SectionPageJsonLd
+        id="article-detail-schema"
+        path={`/articles/${article.slug}`}
+        title={article.metaTitle || article.title}
+        description={article.metaDescription || article.excerpt || BRAND.description}
+        pageType="ItemPage"
+        breadcrumbs={[
+          { name: "Beranda", href: "/" },
+          { name: isBlog ? "Newsletter" : "Artikel", href: isBlog ? "/newsletter" : "/articles" },
+          { name: article.title, href: `/articles/${article.slug}` },
+        ]}
+        extraNodes={[
+          {
+            "@type": isBlog ? "BlogPosting" : "Article",
+            "@id": `${SITE_URL}/articles/${article.slug}#article`,
+            headline: article.title,
+            description: article.metaDescription || article.excerpt || BRAND.description,
+            image: [articleImageUrl],
+            datePublished: (article.publishedAt || article.createdAt).toISOString(),
+            dateModified: article.updatedAt.toISOString(),
+            author: { "@id": PERSON_ID, name: article.author.name },
+            publisher: { "@id": ORG_ID },
+            mainEntityOfPage: { "@id": `${SITE_URL}/articles/${article.slug}#webpage` },
+          },
+        ]}
+      />
 
+      <ReadingProgressBar color="#355143" />
       <SiteNavbar variant="article-green" />
 
       <main className="mm-scroll-content bg-[#F5F5F5]">
@@ -156,11 +199,11 @@ export default async function ArticleDetailPage({
       {/* HEADER + BANNER 1760x800 */}
       <section className="bg-[#F5F5F5] pt-8 lg:pt-12">
         <div className="mx-auto max-w-[1760px] px-6 lg:px-14">
-          <h1 className="max-w-5xl text-3xl font-bold leading-tight tracking-tight text-[#355143] sm:text-5xl">
+          <h1 className="mm-hero-in max-w-5xl text-3xl font-bold leading-tight tracking-tight text-[#355143] sm:text-5xl">
             {article.title}
           </h1>
 
-          <p className="mt-4 flex flex-wrap gap-6 text-xs font-bold tracking-[0.14em] text-[#355143]/80 uppercase">
+          <p className="mm-hero-in-delay-1 mt-4 flex flex-wrap gap-6 text-xs font-bold tracking-[0.14em] text-[#355143]/80 uppercase">
             <span>
               DIPUBLIKASIKAN{" "}
               <strong className="font-extrabold text-[#355143]">

@@ -17,6 +17,8 @@ import {
   LogOut,
   Menu,
   Plus,
+  Quote,
+  Share2,
   ShieldCheck,
   SlidersHorizontal,
   Users,
@@ -40,9 +42,19 @@ const NAV_GROUPS = [
       { href: "/admin/principles", label: "Prinsipil", icon: Compass },
       { href: "/admin/taxonomy", label: "Kategori & Tag", icon: FolderTree },
       {
-        href: "/admin/site-content",
-        label: "Pengaturan Situs",
+        href: "/admin/site-content?tab=hero",
+        label: "Hero & Statistik",
         icon: SlidersHorizontal,
+      },
+      {
+        href: "/admin/site-content?tab=quotes",
+        label: "Quote Halaman",
+        icon: Quote,
+      },
+      {
+        href: "/admin/site-content?tab=footer",
+        label: "Social Media & Footer",
+        icon: Share2,
       },
     ],
   },
@@ -88,10 +100,19 @@ export default function AdminShell({
           <div className="mt-2 space-y-0.5">
             {group.items.map((item) => {
               const Icon = item.icon;
+              const baseHref = item.href.split("?")[0];
               const active =
                 item.href === "/admin"
                   ? pathname === "/admin"
-                  : pathname.startsWith(item.href);
+                  : item.href.includes("?")
+                    ? pathname === baseHref &&
+                      ((item.href.endsWith("tab=hero") &&
+                        title.includes("Hero")) ||
+                        (item.href.endsWith("tab=quotes") &&
+                          title.includes("Quote")) ||
+                        (item.href.endsWith("tab=footer") &&
+                          title.includes("Social Media")))
+                    : pathname.startsWith(item.href);
 
               return (
                 <Link

@@ -2,17 +2,20 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Search } from "lucide-react";
 import { prisma } from "@/lib/prisma";
+import { buildPageMetadata } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 import SiteNavbar from "@/components/layout/SiteNavbar";
 import NewsletterForm from "@/components/public/NewsletterForm";
 import FloatingCollageCta from "@/components/layout/FloatingCollageCta";
 import NewsletterBand from "@/components/layout/NewsletterBand";
 import SiteFooter from "@/components/layout/SiteFooter";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = buildPageMetadata({
   title: "Newsletter",
   description:
-    "Berlangganan Newsletter Goenawan untuk selalu dapatkan tulisan dan karya terbaru.",
-};
+    "Berlangganan surat pemikiran pekanan dan telusuri arsip blog Goenawan Permadi bersama pembaca setia setiap minggu.",
+  path: "/newsletter",
+});
 
 export const dynamic = "force-dynamic";
 
@@ -38,6 +41,17 @@ export default async function NewsletterPage({
 
   return (
     <div className="min-h-screen bg-white text-[#0D0D0D]">
+      <SectionPageJsonLd
+        id="newsletter-page-schema"
+        path="/newsletter"
+        title="Newsletter"
+        description="Berlangganan surat pemikiran pekanan dan telusuri arsip blog Goenawan Permadi bersama pembaca setia setiap minggu."
+        pageType="CollectionPage"
+        breadcrumbs={[
+          { name: "Beranda", href: "/" },
+          { name: "Newsletter", href: "/newsletter" },
+        ]}
+      />
       <SiteNavbar variant="white" />
 
       {/* SECTION 1: HERO PUTIH */}

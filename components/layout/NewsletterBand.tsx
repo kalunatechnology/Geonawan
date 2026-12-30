@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowRight, CheckCircle2 } from "lucide-react";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 interface NewsletterBandProps {
   theme?: "monochrome" | "green";
@@ -62,7 +63,7 @@ export default function NewsletterBand({
     <section
       className={`py-10 lg:py-12 ${isGreen ? "bg-[#F5F5F5]" : "bg-white"}`}
     >
-      <div className="mx-auto grid max-w-[1760px] grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-14">
+      <ScrollReveal className="mx-auto grid max-w-[1760px] grid-cols-1 items-center gap-8 px-6 lg:grid-cols-12 lg:px-14">
         {/* Kiri: Judul Figtree Regular */}
         <div className="lg:col-span-4 lg:pl-8">
           <h2
@@ -143,7 +144,7 @@ export default function NewsletterBand({
             )}
           </form>
         </div>
-      </div>
+      </ScrollReveal>
     </section>
   );
 }

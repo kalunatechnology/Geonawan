@@ -1,18 +1,32 @@
 import type { Metadata } from "next";
+import { buildPageMetadata } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 import SiteNavbar from "@/components/layout/SiteNavbar";
 import ContactForm from "@/components/public/ContactForm";
 import NewsletterBand from "@/components/layout/NewsletterBand";
 import SiteFooter from "@/components/layout/SiteFooter";
 
-export const metadata: Metadata = {
-  title: "Contact Us",
+export const metadata: Metadata = buildPageMetadata({
+  title: "Contact",
   description:
-    "Terima kasih atas ketertarikan anda untuk menghubungi Goenawan.",
-};
+    "Hubungi Goenawan Permadi untuk korespondensi redaksi, undangan diskusi publik, wawancara media, dan kolaborasi penulisan.",
+  path: "/contact",
+});
 
 export default function ContactPage() {
   return (
     <div className="min-h-screen bg-white text-[#1E1E1E]">
+      <SectionPageJsonLd
+        id="contact-page-schema"
+        path="/contact"
+        title="Contact"
+        description="Hubungi Goenawan Permadi untuk korespondensi redaksi, undangan diskusi publik, wawancara media, dan kolaborasi penulisan."
+        pageType="ContactPage"
+        breadcrumbs={[
+          { name: "Beranda", href: "/" },
+          { name: "Contact", href: "/contact" },
+        ]}
+      />
       <SiteNavbar variant="white" />
 
       <main className="mm-scroll-content bg-white">

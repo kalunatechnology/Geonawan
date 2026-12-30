@@ -1,4 +1,6 @@
-import React from "react";
+"use client";
+
+import React, { useState } from "react";
 
 export interface MediaVariantDTO {
   variantName: string;
@@ -40,6 +42,18 @@ export default function ResponsiveMedia({
   className = "",
   priority = false,
 }: ResponsiveMediaProps) {
+  const [failed, setFailed] = useState(false);
+
+  if (failed) {
+    return (
+      <img
+        src="/images/image-not-found.svg"
+        alt={alt || "Gambar tidak ditemukan"}
+        className={className}
+      />
+    );
+  }
+
   if (mimeType === "image/svg+xml") {
     return (
       <img
@@ -49,6 +63,7 @@ export default function ResponsiveMedia({
         height={height ?? undefined}
         loading={priority ? "eager" : "lazy"}
         decoding="async"
+        onError={() => setFailed(true)}
         className={className}
       />
     );
@@ -56,10 +71,17 @@ export default function ResponsiveMedia({
 
   const readyVariants = variants
     .filter((v) => v.format === "webp")
-    .sort((a, b) => (VARIANT_WIDTHS[a.variantName] ?? 0) - (VARIANT_WIDTHS[b.variantName] ?? 0));
+    .sort(
+      (a, b) =>
+        (VARIANT_WIDTHS[a.variantName] ?? 0) -
+        (VARIANT_WIDTHS[b.variantName] ?? 0)
+    );
 
   const srcSet = readyVariants
-    .map((v) => `/media/${mediaId}/v${version}/${v.variantName.toLowerCase()}.webp ${v.width}w`)
+    .map(
+      (v) =>
+        `/media/${mediaId}/v${version}/${v.variantName.toLowerCase()}.webp ${v.width}w`
+    )
     .join(", ");
 
   const fallbackVariant =
@@ -82,6 +104,7 @@ export default function ResponsiveMedia({
       loading={priority ? "eager" : "lazy"}
       fetchPriority={priority ? "high" : "auto"}
       decoding="async"
+      onError={() => setFailed(true)}
       className={className}
     />
   );

@@ -3,14 +3,19 @@ import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getSiteContentConfig } from "@/lib/cms/site-config";
+import { buildPageMetadata } from "@/lib/seo";
+import SectionPageJsonLd from "@/components/seo/SectionPageJsonLd";
 import SiteNavbar from "@/components/layout/SiteNavbar";
 import NewsletterBand from "@/components/layout/NewsletterBand";
 import SiteFooter from "@/components/layout/SiteFooter";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
-export const metadata: Metadata = {
-  title: "Tentang Goen/Prinsipil",
-  description: "Prinsip hidup dan kerja Goenawan Permadi.",
-};
+export const metadata: Metadata = buildPageMetadata({
+  title: "Prinsipil",
+  description:
+    "Kumpulan prinsip hidup, kejujuran intelektual, dan nilai kepemimpinan yang menjadi kompas setiap karya Goenawan Permadi.",
+  path: "/principle",
+});
 
 export const dynamic = "force-dynamic";
 
@@ -27,6 +32,17 @@ export default async function PrinciplePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#0D0D0D]">
+      <SectionPageJsonLd
+        id="principle-page-schema"
+        path="/principle"
+        title="Prinsipil"
+        description="Kumpulan prinsip hidup, kejujuran intelektual, dan nilai kepemimpinan yang menjadi kompas setiap karya Goenawan Permadi."
+        pageType="WebPage"
+        breadcrumbs={[
+          { name: "Beranda", href: "/" },
+          { name: "Prinsipil", href: "/principle" },
+        ]}
+      />
       <SiteNavbar variant="white" />
 
       {/* SECTION 1: PUTIH — "Tentang Goen/Prinsipil" */}
@@ -59,14 +75,14 @@ export default async function PrinciplePage() {
                 idx % 2 === 0 ? "bg-[#252525]" : "bg-black"
               }`}
             >
-              <div className="mx-auto max-w-2xl px-6">
+              <ScrollReveal className="mx-auto max-w-2xl px-6">
                 <h2 className="text-3xl font-bold text-white sm:text-4xl">
                   {pt.title}
                 </h2>
                 <p className="mt-5 text-base leading-relaxed text-[#F7F7F7]/85 sm:text-lg">
                   {pt.summary}
                 </p>
-              </div>
+              </ScrollReveal>
             </section>
           ))}
 
@@ -109,7 +125,7 @@ export default async function PrinciplePage() {
                   isLight ? "bg-white text-[#0D0D0D]" : "bg-black text-[#F7F7F7]"
                 }`}
               >
-                <div className="mx-auto max-w-2xl px-6">
+                <ScrollReveal className="mx-auto max-w-2xl px-6">
                   <h2
                     className={`text-3xl font-bold sm:text-4xl ${
                       isLight ? "text-[#0D0D0D]" : "text-white"
@@ -124,7 +140,7 @@ export default async function PrinciplePage() {
                   >
                     {pt.summary}
                   </p>
-                </div>
+                </ScrollReveal>
               </section>
             );
           })}

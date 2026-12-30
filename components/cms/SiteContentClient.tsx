@@ -13,13 +13,21 @@ import {
 import { dpopFetch } from "@/lib/auth/dpop-client";
 import type { SiteContentConfig } from "@/lib/cms/site-config";
 
-export default function SiteContentClient() {
+export default function SiteContentClient({
+  initialTab = "hero",
+}: {
+  initialTab?: "hero" | "quotes" | "footer";
+}) {
   const [config, setConfig] = useState<SiteContentConfig | null>(null);
   const [loading, setLoading] = useState(true);
   const [saving, setSaving] = useState(false);
-  const [tab, setTab] = useState<"hero" | "quotes" | "footer">("hero");
+  const [tab, setTab] = useState<"hero" | "quotes" | "footer">(initialTab);
   const [notice, setNotice] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
+
+  useEffect(() => {
+    setTab(initialTab);
+  }, [initialTab]);
 
   useEffect(() => {
     const load = async () => {

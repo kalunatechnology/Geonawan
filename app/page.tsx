@@ -1,14 +1,26 @@
+import type { Metadata } from "next";
 import Link from "next/link";
 import { ArrowRight, Star } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 import { getSiteContentConfig } from "@/lib/cms/site-config";
+import { BRAND } from "@/lib/seo/brand";
+import { buildHomeWebPageGraph, buildPageMetadata } from "@/lib/seo";
+import JsonLd from "@/components/seo/JsonLd";
 import SiteNavbar from "@/components/layout/SiteNavbar";
 import HeroNewsletterBox from "@/components/public/HeroNewsletterBox";
 import NewsletterBand from "@/components/layout/NewsletterBand";
 import SiteFooter from "@/components/layout/SiteFooter";
 import ResponsiveMedia from "@/components/media/ResponsiveMedia";
+import { AnimatedCounter, ScrollReveal } from "@/components/motion/ScrollReveal";
 
 export const dynamic = "force-dynamic";
+
+export const metadata: Metadata = buildPageMetadata({
+  title: `${BRAND.name} | ${BRAND.tagline}`,
+  description: BRAND.description,
+  path: "/",
+  absoluteTitle: true,
+});
 
 function formatMonthYear(date: Date | string | null | undefined) {
   if (!date) return "";
@@ -44,6 +56,8 @@ export default async function HomePage() {
 
   return (
     <div className="min-h-screen bg-white text-[#0D0D0D]">
+      <JsonLd id="home-webpage-schema" data={buildHomeWebPageGraph()} />
+      <main>
       {/* SECTION 1: HERO 1920x1080 */}
       <section className="relative flex min-h-[88vh] flex-col justify-end overflow-hidden bg-[#555555] text-[#F7F7F7]">
         <SiteNavbar variant="hero-overlay" />
@@ -60,18 +74,18 @@ export default async function HomePage() {
         <div className="relative z-10 mx-auto w-full max-w-[1760px] px-6 pt-36 lg:px-14">
           <div className="flex flex-col justify-between gap-10 lg:flex-row lg:items-end">
             <div className="max-w-xl pb-12 lg:pb-24 lg:pl-24">
-              <h1 className="text-5xl font-bold leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-[72px]">
+              <h1 className="mm-hero-in text-5xl font-bold leading-[1.06] tracking-tight text-white sm:text-6xl lg:text-[72px]">
                 {siteCfg.heroTitle}
               </h1>
-              <p className="mt-5 text-xs leading-relaxed text-white/90 sm:text-sm">
+              <p className="mm-hero-in-delay-1 mt-5 text-xs leading-relaxed text-white/90 sm:text-sm">
                 {siteCfg.heroBio}
               </p>
-              <p className="mt-5 text-sm font-medium tracking-[0.06em] text-white/95 uppercase">
+              <p className="mm-hero-in-delay-2 mt-5 text-sm font-medium tracking-[0.06em] text-white/95 uppercase">
                 {siteCfg.heroMotto}
               </p>
             </div>
 
-            <div className="lg:self-end">
+            <div className="mm-hero-in-delay-2 lg:self-end">
               <HeroNewsletterBox />
             </div>
           </div>
@@ -80,9 +94,9 @@ export default async function HomePage() {
 
       {/* SECTION 2: #252525 — KARYA GOENAWAN */}
       <section className="bg-[#252525] py-32 text-[#F7F7F7] lg:py-44">
-        <div className="mx-auto flex max-w-4xl flex-col items-center px-6 text-center">
+        <ScrollReveal className="mx-auto flex max-w-4xl flex-col items-center px-6 text-center">
           <div className="flex flex-wrap items-center justify-center gap-3">
-            <span className="inline-block -rotate-1 bg-white px-4 py-1.5 text-3xl font-extrabold tracking-tight text-[#252525] sm:text-5xl">
+            <span className="inline-block -rotate-1 bg-white px-4 py-1.5 text-3xl font-extrabold tracking-tight text-[#252525] transition-transform duration-500 hover:rotate-0 sm:text-5xl">
               KARYA
             </span>
             <span className="text-3xl font-extrabold tracking-tight text-white sm:text-5xl">
@@ -90,7 +104,7 @@ export default async function HomePage() {
             </span>
           </div>
 
-          <div className="mt-10 inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3 text-sm font-bold text-[#0D0D0D] sm:text-base">
+          <div className="mt-10 inline-flex items-center gap-2.5 rounded-full bg-white px-7 py-3 text-sm font-bold text-[#0D0D0D] transition-transform duration-300 hover:scale-[1.03] sm:text-base">
             <span className="flex items-center gap-0.5">
               {[0, 1, 2, 3, 4].map((i) => (
                 <Star
@@ -104,30 +118,32 @@ export default async function HomePage() {
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-10 sm:gap-14">
             <div className="flex items-center gap-3 text-left">
-              <span className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-                {siteCfg.statCopiesValue}
-              </span>
+              <AnimatedCounter
+                value={siteCfg.statCopiesValue}
+                className="text-4xl font-bold tracking-tight text-white sm:text-5xl"
+              />
               <span className="max-w-[96px] text-[11px] leading-tight font-medium tracking-[0.06em] text-[#F7F7F7]/80 uppercase">
                 {siteCfg.statCopiesLabel}
               </span>
             </div>
 
             <div className="flex items-center gap-3 text-left">
-              <span className="text-4xl font-bold tracking-tight text-white sm:text-5xl">
-                {siteCfg.statProjectsValue}
-              </span>
+              <AnimatedCounter
+                value={siteCfg.statProjectsValue}
+                className="text-4xl font-bold tracking-tight text-white sm:text-5xl"
+              />
               <span className="max-w-[96px] text-[11px] leading-tight font-medium tracking-[0.06em] text-[#F7F7F7]/80 uppercase">
                 {siteCfg.statProjectsLabel}
               </span>
             </div>
           </div>
-        </div>
+        </ScrollReveal>
       </section>
 
       {/* SECTION 3: #000000 — ABOUT */}
       <section className="bg-black py-24 text-[#F7F7F7] lg:py-32">
         <div className="mx-auto grid max-w-[1760px] grid-cols-1 items-center gap-14 px-6 lg:grid-cols-12 lg:px-14">
-          <div className="lg:col-span-6">
+          <ScrollReveal variant="fade-up" className="lg:col-span-6">
             <p className="text-xl font-bold text-white">About</p>
             <h2 className="mt-6 text-4xl font-bold leading-[1.12] tracking-tight text-white uppercase sm:text-5xl lg:text-6xl">
               &ldquo;{siteCfg.homeAboutQuote}&rdquo;
@@ -145,10 +161,10 @@ export default async function HomePage() {
                 <ArrowRight className="h-3.5 w-3.5" />
               </Link>
             </div>
-          </div>
+          </ScrollReveal>
 
-          <div className="lg:col-span-6">
-            <div className="aspect-[929/812] w-full overflow-hidden bg-white">
+          <ScrollReveal variant="scale-settle" delayMs={120} className="lg:col-span-6">
+            <div className="mm-img-wrap aspect-[929/812] w-full bg-white">
               <img
                 src="/images/design/article-page-image1_7_1855-ada58b.webp"
                 alt="Goenawan Permadi"
@@ -156,7 +172,7 @@ export default async function HomePage() {
                 className="h-full w-full object-cover"
               />
             </div>
-          </div>
+          </ScrollReveal>
         </div>
       </section>
 
@@ -270,53 +286,54 @@ export default async function HomePage() {
             </div>
           ) : (
             <div className="mt-6 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-              {articles.map((article) => (
-                <Link
-                  key={article.id}
-                  href={`/articles/${article.slug}`}
-                  className="group block"
-                >
-                  <div className="aspect-[400/267] w-full overflow-hidden bg-[#D9D9D9]">
-                    {article.featuredMedia ? (
-                      <ResponsiveMedia
-                        mediaId={article.featuredMedia.id}
-                        version={article.featuredMedia.version}
-                        mimeType={article.featuredMedia.mimeType}
-                        width={article.featuredMedia.width}
-                        height={article.featuredMedia.height}
-                        alt={
-                          article.featuredMedia.metadata?.altText ||
-                          article.title
-                        }
-                        variants={article.featuredMedia.variants}
-                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                      />
-                    ) : (
-                      <img
-                        src="/images/design/article-page-image1_7_1855-ada58b.webp"
-                        alt={article.title}
-                        loading="lazy"
-                        className="h-full w-full object-cover transition duration-300 group-hover:scale-105"
-                      />
+              {articles.map((article, idx) => (
+                <ScrollReveal key={article.id} delayMs={idx * 90}>
+                  <Link
+                    href={`/articles/${article.slug}`}
+                    className="group block"
+                  >
+                    <div className="mm-img-wrap aspect-[400/267] w-full bg-[#D9D9D9]">
+                      {article.featuredMedia ? (
+                        <ResponsiveMedia
+                          mediaId={article.featuredMedia.id}
+                          version={article.featuredMedia.version}
+                          mimeType={article.featuredMedia.mimeType}
+                          width={article.featuredMedia.width}
+                          height={article.featuredMedia.height}
+                          alt={
+                            article.featuredMedia.metadata?.altText ||
+                            article.title
+                          }
+                          variants={article.featuredMedia.variants}
+                          className="h-full w-full object-cover"
+                        />
+                      ) : (
+                        <img
+                          src="/images/design/article-page-image1_7_1855-ada58b.webp"
+                          alt={article.title}
+                          loading="lazy"
+                          className="h-full w-full object-cover"
+                        />
+                      )}
+                    </div>
+                    <h4 className="mt-4 text-xl font-normal tracking-[-0.025em] text-white transition-opacity group-hover:opacity-80">
+                      {article.title}
+                    </h4>
+                    {article.publishedAt && (
+                      <p className="mt-1.5 text-[11px] font-medium tracking-[0.12em] text-[#F7F7F7]/80 uppercase">
+                        DIPUBLIKASIKAN{" "}
+                        <span className="font-bold text-white">
+                          {formatMonthYear(article.publishedAt)}
+                        </span>
+                      </p>
                     )}
-                  </div>
-                  <h4 className="mt-4 text-xl font-normal tracking-[-0.025em] text-white group-hover:underline">
-                    {article.title}
-                  </h4>
-                  {article.publishedAt && (
-                    <p className="mt-1.5 text-[11px] font-medium tracking-[0.12em] text-[#F7F7F7]/80 uppercase">
-                      DIPUBLIKASIKAN{" "}
-                      <span className="font-bold text-white">
-                        {formatMonthYear(article.publishedAt)}
-                      </span>
-                    </p>
-                  )}
-                </Link>
+                  </Link>
+                </ScrollReveal>
               ))}
             </div>
           )}
 
-          <div className="mt-12">
+          <div className="mt-12 flex flex-wrap items-center gap-4">
             <Link
               href="/articles"
               style={{ minWidth: "280px", height: "52px" }}
@@ -325,11 +342,28 @@ export default async function HomePage() {
               <span>LIHAT SEMUA ARTIKEL</span>
               <ArrowRight className="h-3.5 w-3.5" />
             </Link>
+            <Link
+              href="/karya"
+              style={{ height: "52px" }}
+              className="btn-svg-outline-light"
+            >
+              <span>KARYA UTAMA</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
+            <Link
+              href="/contact"
+              style={{ height: "52px" }}
+              className="btn-svg-outline-light"
+            >
+              <span>HUBUNGI GOENAWAN</span>
+              <ArrowRight className="h-3.5 w-3.5" />
+            </Link>
           </div>
         </div>
       </section>
 
       <NewsletterBand theme="monochrome" authorLabel="Goenawan" />
+      </main>
       <SiteFooter theme="monochrome" />
     </div>
   );

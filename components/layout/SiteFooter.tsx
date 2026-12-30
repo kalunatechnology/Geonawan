@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { getSiteContentConfig } from "@/lib/cms/site-config";
+import { ScrollReveal } from "@/components/motion/ScrollReveal";
 
 interface SiteFooterProps {
   theme?: "monochrome" | "green";
@@ -42,12 +43,12 @@ export default async function SiteFooter({
               </p>
               <ul className="mt-3 space-y-2 text-2xl font-bold tracking-tight">
                 <li>
-                  <Link href="/about" className="hover:underline">
+                  <Link href="/about" className="mm-link">
                     Kisah Saya
                   </Link>
                 </li>
                 <li>
-                  <Link href="/principle" className="hover:underline">
+                  <Link href="/principle" className="mm-link">
                     Prinsipil
                   </Link>
                 </li>
@@ -108,15 +109,17 @@ export default async function SiteFooter({
 
           {/* Tengah: Potret 600x800 */}
           <div className="flex justify-center lg:col-span-6">
-            <div className="aspect-[3/4] w-full max-w-[480px] overflow-hidden bg-[#D9D9D9]">
-              <img
-                src="/images/design/article-page-image1_7_1855-ada58b.webp"
-                alt="Goenawan Permadi"
-                loading="lazy"
-                decoding="async"
-                className="h-full w-full object-cover"
-              />
-            </div>
+            <ScrollReveal variant="scale-settle" className="w-full max-w-[480px]">
+              <div className="mm-img-wrap aspect-[3/4] w-full bg-[#D9D9D9]">
+                <img
+                  src="/images/design/article-page-image1_7_1855-ada58b.webp"
+                  alt="Goenawan Permadi"
+                  loading="lazy"
+                  decoding="async"
+                  className="h-full w-full object-cover"
+                />
+              </div>
+            </ScrollReveal>
           </div>
 
           {/* Kanan: SOCIAL MEDIA + ↗ */}
@@ -131,10 +134,10 @@ export default async function SiteFooter({
                     href={social.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="inline-flex items-center gap-1.5 text-[#F7F7F7]/90 hover:text-white hover:underline"
+                    className="mm-link group inline-flex items-center gap-1.5 text-[#F7F7F7]/90 hover:text-white"
                   >
                     <span>{social.label}</span>
-                    <ArrowUpRight className="h-5 w-5 opacity-70" />
+                    <ArrowUpRight className="h-5 w-5 opacity-70 transition-transform duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5" />
                   </a>
                 </li>
               ))}
